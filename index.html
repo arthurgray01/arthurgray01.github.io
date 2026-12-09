@@ -1,0 +1,970 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* Home: proof band */
+#proof{padding-block:clamp(8px,2vw,24px) clamp(56px,7vw,110px)}
+.proof{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--hair);border-left:1px solid var(--hair)}
+.proof li{border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);min-width:0}
+.proof a{display:grid;grid-template-rows:auto 1fr auto;gap:12px;height:100%;padding:clamp(20px,2.2vw,32px);transition:background-color .4s ease}
+.proof a:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.proof b{font-family:var(--serif);font-weight:300;font-size:clamp(40px,4.6vw,72px);line-height:.95;letter-spacing:-.03em}
+.proof span{color:var(--stone);font-size:14px;line-height:1.5;max-width:30ch}
+.proof em{font-style:normal}
+.lede-cta{display:flex;flex-wrap:wrap;gap:24px}
+.also{list-style:none;margin:6px 0 0;padding:14px 0 0;border-top:1px solid var(--hair);display:flex;flex-wrap:wrap;gap:8px}
+.also a{display:inline-block;padding:7px 13px;border:1px solid var(--hair);border-radius:99px;font-size:13px;transition:border-color .3s}
+.also a:hover{border-color:var(--ink)}
+#w-partner .a{grid-column:4 / span 5}
+#w-partner .b{grid-column:10 / span 3;margin-top:clamp(48px,9vw,160px)}
+@media (max-width:1000px){.proof{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:820px){#w-partner .a{grid-column:1 / -1}#w-partner .b{grid-column:3 / -1;margin-top:0}}
+@media (max-width:520px){.proof b{font-size:38px}.proof a{padding:18px 16px}.proof span{font-size:13px}#w-partner .b{grid-column:1 / -1}}
+.pstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:16px 20px;margin:10px 0 0;padding:16px 0 0;border-top:1px solid var(--hair)}
+.pstats div{display:grid;gap:4px;align-content:start}.pstats dt{font-family:var(--serif);font-weight:300;font-size:clamp(28px,2.6vw,40px);line-height:1;letter-spacing:-.02em}
+.pstats dd{margin:0;color:var(--stone);font-size:13px;line-height:1.4}
+.pstats.solo{grid-template-columns:1fr 1fr;margin-top:14px}
+.proj-link p b{color:var(--ink);font-weight:500}
+.mail{flex:1;display:flex;flex-direction:column;min-width:0;color:#1f1f1f;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:clamp(7px,.78vw,12px)}
+.mail-bar{display:flex;align-items:center;gap:.5em;padding:.9em 1.2em;background:#f1f3f4;border-bottom:1px solid #e3e5e8}
+.mail-bar i{width:.9em;height:.9em;border-radius:50%;background:#ff5f57}
+.mail-bar i+i{background:#febc2e}
+.mail-bar i+i+i{background:#28c840}
+.mail-search{margin-left:12%;flex:0 1 46%;background:#fff;border-radius:99px;padding:.45em 1.2em;color:#80868b}
+.mail-body{flex:1;display:flex;min-height:0}
+.mail-side{flex:0 0 16%;display:grid;align-content:start;gap:.3em;padding:1.2em .8em;background:#f6f8fc;font-size:1em;color:#444}
+.mail-side span{padding:.45em .8em;border-radius:0 99px 99px 0}
+.mail-side .on{background:#d3e3fd;font-weight:600;display:flex;justify-content:space-between}
+.mail-side em{font-style:normal}
+.mail-compose{background:#c2e7ff;border-radius:1em;padding:.9em 1em;margin-bottom:.6em;font-weight:600;color:#001d35}
+.mail-read{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
+.mail-head{padding:1em 1.6em .8em;border-bottom:1px solid #eceff1;display:grid;gap:.6em}
+.mail-subj{font-size:1.45em;font-weight:500;color:#1f1f1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mail-from{display:flex;align-items:center;gap:.7em}
+.mail-from span:last-child{display:grid;line-height:1.3}
+.mail-from small{color:#5f6368;font-size:.9em}
+.mail-av{width:2.6em;height:2.6em;border-radius:50%;background:#0b1b2e;color:#fff;display:grid;place-items:center;font-weight:700;font-size:.9em}
+.mail-view{flex:1;min-height:0;background:#eef1f4;display:flex;justify-content:center;overflow:hidden;position:relative;cursor:zoom-in}
+.mail-view.zoom{cursor:zoom-out}
+.mail-v{transition:transform .35s cubic-bezier(.2,.7,.2,1);transform-origin:var(--zx,50%) var(--zy,30%)}
+.mail-view.zoom .mail-v{transform:scale(2)}
+.mail-v{height:100%;width:auto;max-width:100%;display:block;object-fit:cover;object-position:top}
+.mail-pp{position:absolute;right:1.4em;bottom:1.4em;display:flex;align-items:center;gap:.5em;border:0;border-radius:99px;padding:.7em 1.2em;background:rgba(15,17,21,.82);color:#fff;font:600 1.15em/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
+.mail-pp svg{width:1.2em;height:1.2em;fill:currentColor}
+.mail-pp .pl{display:none}
+.mail-pp[aria-pressed="true"] .pl{display:block}
+.mail-pp[aria-pressed="true"] .ps{display:none}
+.mail-pp:hover{background:#0f1115}
+.mail-zoom{position:absolute;top:1.2em;right:1.4em;display:flex;align-items:center;gap:.5em;padding:.6em 1em;border-radius:99px;background:rgba(15,17,21,.82);color:#fff;font:600 1.1em/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .2s;pointer-events:none}
+.mail-zoom svg{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.mail-zoom em{font-style:normal}
+.mail-view:hover .mail-zoom,.mail-view.zoom .mail-zoom{opacity:1;transform:none}
+.mail-view.zoom .mail-zoom path{d:path("M15.5 15.5 21 21M7.5 10.5h6")}
+.mail-s{position:relative;display:grid;place-items:center;background:#14181c}
+.car-s.mail-s img.mail-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(28px) saturate(1.1) brightness(.45);transform:scale(1.15)}
+.mail-s .mlap{position:relative;width:min(74%,calc((100% * 1.6) - 4%));margin:0;margin-top:-1%}
+.mail-s .mlap-lid{background:#1b1c1f;border-radius:14px 14px 4px 4px;padding:1.6% 1.6% 2%;box-shadow:0 0 0 1px #34363b inset,0 40px 80px -30px rgba(0,0,0,.8)}
+.mail-s .mlap-scr{background:#fff;border-radius:3px;overflow:hidden;aspect-ratio:16/10;display:flex}
+.mail-s .mlap-base{height:clamp(7px,1vw,14px);margin:0 -5%;background:linear-gradient(#c9ccd1,#8d9096);border-radius:0 0 12px 12px;position:relative}
+.mail-s .mlap-base::before{content:"";position:absolute;left:50%;top:0;width:16%;height:40%;transform:translateX(-50%);background:#7a7d83;border-radius:0 0 8px 8px}
+.mail-s .mail{font-size:clamp(5px,.62vw,10px)}
+.car-s.mail-s .mail-v{width:auto;max-width:100%;height:100%;object-fit:cover;object-position:top}
+.mail-tag{position:absolute;left:12px;top:12px;background:color-mix(in srgb,var(--paper) 90%,transparent);color:var(--ink);padding:4px 9px;border-radius:999px;z-index:2}
+@media (max-width:720px){.mail-s .mlap{width:72%}.mail-tag{display:none!important}.mail-s .mail-side{display:none}.mail-s .mail-head{padding:.8em 1.2em .6em}.mail-s .mail-pp{font-size:9px;padding:5px 8px;right:6px;bottom:6px}.mail-s .mail-zoom{display:none}.mail-tag{font-size:10px;top:8px;left:8px}}
+</style></head><body>
+<title>Arthur Gray Studio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<script>window.gcSun=function(d){d=d||new Date();var y=new Date(d.getFullYear(),0,1),doy=Math.floor((d-y)/864e5)+1,dec=-23.44*Math.cos(2*Math.PI*(doy+10)/365),lat=51.5*Math.PI/180,c=-Math.tan(lat)*Math.tan(dec*Math.PI/180);c=Math.max(-1,Math.min(1,c));var half=Math.acos(c)*12/Math.PI,jan=new Date(d.getFullYear(),0,1).getTimezoneOffset(),jul=new Date(d.getFullYear(),6,1).getTimezoneOffset(),dst=(Math.max(jan,jul)-d.getTimezoneOffset())/60,noon=12+dst,h=d.getHours()+d.getMinutes()/60;return h>=noon-half&&h<noon+half?'light':'dark'};try{var _t=localStorage.getItem('gc-theme')}catch(e){}document.documentElement.setAttribute('data-theme',(_t==='dark'||_t==='light')?_t:gcSun());try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var _s=sessionStorage;if(_s.getItem('gc-nav')||!_s.getItem('gc-intro'))document.documentElement.classList.add('gc-cover')}}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Schibsted+Grotesk:wght@400;500&family=IBM+Plex+Mono:wght@400&family=Roboto:wght@400;500;700&family=Inter:wght@400;600;800&display=swap">
+<style>
+/* Layout: a loose 12-column field. Work drifts off-axis and changes scale as you scroll;
+   websites sit on quiet plates like prints on a table; one serif voice carries the personality. */
+:root{
+  --paper:#F2F0EB;      /* warm off-white, matte print stock */
+  --ink:#1B1B19;        /* charcoal */
+  --stone:#7D7A72;      /* captions, warm grey */
+  --hair:#D9D5CC;       /* hairlines */
+  --frame:#E4E0D7;      /* empty image frame */
+  --plate:#E8E5DE;      /* backing plate for screen work */
+  --snow:#DCE0E3;       /* cool tone, image placeholders only */
+  --serif:"Newsreader", "Iowan Old Style", Georgia, serif;
+  --sans:"Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --gut:max(20px, env(safe-area-inset-left, 0px));
+  --gutr:max(20px, env(safe-area-inset-right, 0px));
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#161614;--ink:#ECE9E2;--stone:#8F8B82;--hair:#2D2C29;--frame:#22211E;--plate:#1F1E1B;--snow:#2A2E31;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#161614;--ink:#ECE9E2;--stone:#8F8B82;--hair:#2D2C29;--frame:#22211E;--plate:#1F1E1B;--snow:#2A2E31;color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+.wrap{padding-left:var(--gut);padding-right:var(--gutr);max-width:1480px;margin:0 auto}
+.label{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--stone)}
+
+/* brand marks, drawn from the Grays Creative logo files and tinted by the theme */
+.gc{display:inline-block;background:currentColor;-webkit-mask:url(media/gc-mark.png) center/contain no-repeat;mask:url(media/gc-mark.png) center/contain no-repeat}
+.arrow{display:inline-block;width:46px;height:8px;background:currentColor;-webkit-mask:url(media/arrow.png) center/contain no-repeat;mask:url(media/arrow.png) center/contain no-repeat;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+a:hover .arrow{transform:translateX(8px)}
+.go{display:inline-flex;align-items:center;gap:12px;font-size:13px}
+
+/* header */
+header{position:relative;display:flex;justify-content:space-between;align-items:center;gap:24px;padding-block:24px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand .gc{width:30px;height:30px}
+.brand span{font-size:11px;letter-spacing:.32em;text-transform:uppercase}
+nav{display:flex;gap:clamp(16px,3vw,36px);font-size:13px}
+nav a{position:relative}
+nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-3px;height:1px;background:currentColor;transition:right .35s ease}
+nav a:hover::after{right:0}
+
+/* image frames */
+.ph{position:relative;margin:0;overflow:hidden;background:var(--frame);max-width:100%}
+.ph > .tone, .ph > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+a:hover .ph > .tone, a:hover .ph > img{transform:scale(1.025)}
+.ph .file{position:absolute;left:12px;bottom:10px;font-family:var(--mono);font-size:10px;letter-spacing:.04em;color:var(--stone)}
+.t-snow{background:linear-gradient(180deg,var(--snow) 0%,var(--frame) 58%,color-mix(in srgb,var(--frame) 80%,var(--stone)) 100%)}
+.t-dusk{background:linear-gradient(185deg,color-mix(in srgb,var(--frame) 70%,#9aa3ad) 0%,var(--frame) 55%,color-mix(in srgb,var(--frame) 75%,#6e6a64) 100%)}
+.t-sea{background:linear-gradient(180deg,color-mix(in srgb,var(--frame) 80%,#b9c7cc) 0 46%,color-mix(in srgb,var(--frame) 70%,#7f9aa3) 46% 100%)}
+.t-forest{background:linear-gradient(180deg,color-mix(in srgb,var(--frame) 85%,#a7a48f) 0%,color-mix(in srgb,var(--frame) 60%,#5d6151) 100%)}
+.t-warm{background:linear-gradient(175deg,color-mix(in srgb,var(--frame) 80%,#d3b998) 0%,var(--frame) 60%,color-mix(in srgb,var(--frame) 75%,#8b7d6a) 100%)}
+.t-ink{background:linear-gradient(180deg,color-mix(in srgb,var(--frame) 55%,var(--ink)) 0%,color-mix(in srgb,var(--frame) 30%,var(--ink)) 100%)}
+
+/* screen work: a recording on a plate, no device chrome */
+.plate{position:relative;margin:0;background:var(--plate);padding:clamp(18px,5%,64px);overflow:hidden}
+.plate .screen{position:relative;aspect-ratio:1440/824;background:#000;box-shadow:0 1px 2px rgb(0 0 0 / .08),0 24px 48px -24px rgb(0 0 0 / .35);overflow:hidden;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+a:hover .plate .screen{transform:translateY(-4px)}
+.plate video{display:block;width:100%;height:100%;object-fit:cover}
+.plate .file{position:absolute;left:12px;bottom:10px;font-family:var(--mono);font-size:10px;letter-spacing:.04em;color:var(--stone)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:20px;row-gap:28px;padding-block:clamp(32px,7vw,96px) clamp(56px,9vw,140px);align-items:end}
+.hero h1{grid-column:1 / span 7;grid-row:1;margin:0;font-family:var(--serif);font-weight:300;font-size:clamp(40px,6.4vw,96px);line-height:.98;letter-spacing:-.025em;text-wrap:balance;z-index:2}
+.hero h1 em{font-style:italic;color:var(--stone)}
+.hero .main{grid-column:6 / span 7;grid-row:1 / span 2;aspect-ratio:4/5;align-self:start}
+.hero .side{grid-column:2 / span 3;grid-row:2;aspect-ratio:3/4;margin-top:-6vw}
+.hero .intro{grid-column:2 / span 3;grid-row:3;max-width:34ch;color:var(--stone);font-size:14px;margin:0}
+.hero .intro b{color:var(--ink);font-weight:500}
+
+/* work */
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--hair);padding-block:18px 0}
+.work{display:grid;padding-block:clamp(32px,4vw,56px) clamp(80px,10vw,160px)}
+.wgroup{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:20px;row-gap:32px;align-items:start;border-top:1px solid var(--hair);padding-block:20px clamp(72px,9vw,140px);scroll-margin-top:20px}
+.wgroup:first-child{border-top:0}
+.wg-head{grid-column:1 / span 3;display:grid;gap:8px;align-content:start}
+.wg-head h3{margin:0;font-family:var(--serif);font-weight:300;font-size:clamp(24px,2.3vw,34px);line-height:1.05;letter-spacing:-.015em}
+.wg-head p{margin:0;color:var(--stone);font-size:13px;max-width:28ch}
+.wg-head .go{margin-top:8px}
+.wgroup .a{grid-column:4 / span 5}
+.wgroup .b{grid-column:10 / span 3;margin-top:clamp(48px,9vw,160px)}
+.wgroup.flip .a{grid-column:4 / span 3;margin-top:clamp(48px,9vw,160px)}
+.wgroup.flip .b{grid-column:8 / span 5;margin-top:0}
+.wgroup .solo{grid-column:5 / -1}
+.wgroup.flip .solo{grid-column:4 / span 8}
+.wgroup .mid{grid-column:6 / span 4}
+#w-print .mid,#w-events .mid{grid-column:6 / span 3}
+@media (max-width:820px){#w-print .mid,#w-events .mid{grid-column:2 / span 9}}
+.wgroup .t1{grid-column:4 / span 5}
+.wgroup .t2{grid-column:10 / span 3;margin-top:clamp(48px,9vw,160px)}
+.wgroup .t3{grid-column:6 / span 5}
+
+.proj .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.proj{display:flex;flex-direction:column;gap:14px;min-width:0}
+.proj .meta{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.proj h4{margin:0;line-height:1.15;font-family:var(--serif);font-weight:400;font-size:clamp(20px,1.8vw,26px);letter-spacing:-.01em}
+.proj p{margin:0;color:var(--stone);font-size:14px;max-width:44ch}
+
+/* case study: a sideways rail of work, bleeding off the right edge */
+.case{padding-bottom:clamp(80px,10vw,150px)}
+.case-head h2{text-wrap:balance}
+.case-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:20px;row-gap:20px;align-items:end;padding-block:clamp(40px,6vw,80px) clamp(28px,3vw,40px)}
+.case-head h2{grid-column:1 / span 4;margin:0;font-family:var(--serif);font-weight:300;font-size:clamp(40px,5vw,72px);line-height:.95;letter-spacing:-.03em}
+.case-head p{grid-column:5 / span 5;margin:0;color:var(--stone);font-size:14px;max-width:52ch}
+.rail-ctrl{grid-column:10 / span 3;justify-self:end;display:flex;align-items:center;gap:6px}
+.rail-count{font-variant-numeric:tabular-nums;margin-right:10px}
+.rail-btn{appearance:none;border:1px solid var(--hair);background:transparent;color:var(--ink);width:56px;height:40px;border-radius:999px;display:grid;place-items:center;cursor:pointer;transition:border-color .3s,opacity .3s}
+.rail-btn:hover:not(:disabled){border-color:var(--ink)}
+.rail-btn:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+.rail-btn:disabled{opacity:.3;cursor:default}
+.rail-btn .arrow{width:28px;height:6px}
+.rail-btn.prev .arrow{transform:scaleX(-1)}
+.rail-btn:hover:not(:disabled) .arrow{transform:translateX(3px)}
+.rail-btn.prev:hover:not(:disabled) .arrow{transform:scaleX(-1) translateX(3px)}
+.rail{--edge:max(var(--gut), calc((100vw - 1480px) / 2 + 20px));display:flex;gap:clamp(14px,1.6vw,24px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--edge);padding-inline:var(--edge);padding-block:4px 8px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail:focus-visible{outline:1px solid var(--ink);outline-offset:-1px}
+.slide{flex:0 0 auto;margin:0;display:grid;gap:12px;scroll-snap-align:start}
+.slide img,.slide video{display:block;height:clamp(220px,38vw,540px);width:auto;max-width:none;background:var(--frame)}
+.slide video{aspect-ratio:1440/824;object-fit:cover}
+.rail-track{height:1px;background:var(--hair);margin-top:22px;position:relative;overflow:hidden}
+.rail-track span{position:absolute;left:0;top:0;bottom:0;width:var(--p,10%);background:var(--ink);transition:width .2s linear}
+
+/* Dope Snow: a full-width park map, then a loose cluster of the campaign in the wild */
+.bleed{margin:0;width:100%;aspect-ratio:21/9;min-height:300px;overflow:hidden;background:var(--frame)}
+.bleed img{display:block;width:100%;height:100%;object-fit:cover}
+.bleed-cap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;padding-block:14px 0}
+.dope{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:20px;row-gap:40px;padding-block:clamp(48px,7vw,100px) clamp(80px,10vw,160px);align-items:start}
+.dope figure{margin:0}
+.dope .ph{aspect-ratio:4/5}
+.dope-intro{grid-column:1 / span 4;display:grid;gap:14px;align-content:start}
+.dope-intro h2{margin:0;font-family:var(--serif);font-weight:300;font-size:clamp(28px,3vw,44px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+.dope-intro p{margin:0;color:var(--stone);font-size:14px;max-width:38ch}
+.d1{grid-column:6 / span 4}
+.d2{grid-column:10 / span 3;margin-top:12vw;display:grid;gap:10px}
+.d2 .ph{aspect-ratio:9/16}
+.d3{grid-column:2 / span 3;margin-top:-4vw;aspect-ratio:9/16!important}
+.d4{grid-column:6 / span 3;margin-top:4vw}
+
+/* prints: hung like a gallery wall, a large print then a staggered series */
+.prints{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:20px;row-gap:clamp(48px,7vw,100px);padding-block:clamp(40px,6vw,80px) clamp(80px,10vw,160px);align-items:start}
+.prints-intro{grid-column:1 / span 4;display:grid;gap:14px;align-content:start;align-self:end}
+.prints-intro h2{margin:0;font-family:var(--serif);font-weight:300;font-size:clamp(28px,3vw,44px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+.prints-intro p{margin:0;color:var(--stone);font-size:14px;max-width:38ch}
+.print{margin:0;display:grid;gap:12px;min-width:0}
+.print img{display:block;width:100%;height:auto;box-shadow:0 1px 2px rgb(0 0 0 / .06),0 18px 36px -22px rgb(0 0 0 / .4);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.print:hover img{transform:translateY(-6px)}
+.print figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.print figcaption span:first-child{font-family:var(--serif);font-size:clamp(18px,1.5vw,22px)}
+.r1{grid-column:6 / span 5}
+.r2{grid-column:1 / span 3}
+.r3{grid-column:4 / span 3;margin-top:8vw}
+.r4{grid-column:7 / span 3;margin-top:2vw}
+.r5{grid-column:10 / span 3;margin-top:10vw}
+
+.work + .more,.more{display:inline-flex;margin:calc(-1 * clamp(30px,5vw,90px)) 0 clamp(60px,8vw,120px)}
+
+/* photography & film */
+.photo{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:20px;row-gap:20px;padding-block:clamp(40px,6vw,80px) clamp(48px,6vw,90px);align-items:start}
+.photo-intro{grid-column:1 / span 4;grid-row:1 / span 2;display:grid;gap:14px;align-content:start}
+.photo-intro h2{margin:0;font-family:var(--serif);font-weight:300;font-size:clamp(32px,4vw,60px);line-height:1;letter-spacing:-.025em}
+.photo-intro p{margin:0;color:var(--stone);font-size:14px;max-width:36ch}
+.f1{grid-column:5 / span 5;grid-row:1 / span 2;aspect-ratio:4/5}
+.f2{grid-column:10 / span 3;grid-row:1;aspect-ratio:3/4}
+.f3{grid-column:10 / span 3;grid-row:2;aspect-ratio:1/1}
+.f4{grid-column:2 / span 3;grid-row:3;aspect-ratio:2/3;margin-top:-10vw}
+.f5{grid-column:5 / span 8;grid-row:3;aspect-ratio:21/9}
+.film{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:20px;row-gap:40px;border-top:1px solid var(--hair);padding-block:clamp(40px,5vw,70px) clamp(80px,10vw,150px);align-items:start}
+.film-feature{grid-column:1 / span 7;display:flex;flex-direction:column;gap:14px;min-width:0}
+.film-feature .ph{aspect-ratio:16/9}
+.film-feature .meta{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.film-feature h3{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(20px,1.8vw,26px)}
+.film-feature p{margin:0;color:var(--stone);font-size:14px;max-width:48ch}
+.play{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:color-mix(in srgb,var(--paper) 86%,transparent);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.play::after{content:"";position:absolute;left:31px;top:25px;border-left:18px solid var(--ink);border-top:13px solid transparent;border-bottom:13px solid transparent}
+.film-feature:hover .play{transform:scale(1.08)}
+.film-list{grid-column:4 / -1;display:grid;gap:16px;align-content:start;min-width:0}
+.film-list ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.film-list li > a:hover b{color:var(--glacier)}
+.film-list li > a .arrow{width:22px;height:5px;margin-left:6px;vertical-align:middle}
+.film-list li{border-bottom:1px solid var(--hair)}
+.film-list li > a,.film-list li{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:baseline;padding-block:14px}
+.film-list li:has(a){padding:0;display:block}
+.film-list li > a{transition:padding .35s ease}
+.film-list li > a:hover{padding-left:6px}
+.film-list b{font-family:var(--serif);font-weight:400;font-size:clamp(20px,2vw,28px)}
+.film-list .arrow{width:28px;height:6px;margin-left:6px;vertical-align:middle}
+.film-list p{margin:0;color:var(--stone);font-size:13px}
+
+/* archive link */
+.archive-cta a{display:grid;gap:14px;border-top:1px solid var(--hair);padding-block:clamp(40px,6vw,90px) clamp(80px,10vw,140px)}
+.big-link{font-family:var(--serif);font-weight:300;font-size:clamp(30px,5vw,76px);line-height:1.02;letter-spacing:-.025em;text-wrap:balance}
+.big-link .arrow{width:clamp(48px,6vw,96px);height:clamp(8px,1vw,15px);margin-left:.2em}
+
+/* journal */
+.journal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:20px;row-gap:40px;padding-block:clamp(40px,6vw,80px) clamp(80px,10vw,160px);align-items:start}
+.journal .intro{grid-column:1 / span 4;display:grid;gap:18px;align-content:start}
+.journal .lede{margin:0;font-family:var(--serif);font-weight:300;font-size:clamp(24px,2.4vw,34px);line-height:1.15;letter-spacing:-.01em;text-wrap:balance}
+.ep{display:flex;flex-direction:column;gap:10px;min-width:0}
+.ep .ph{aspect-ratio:3/4}
+.ep b{font-weight:500;font-size:14px}
+.ep .meta{display:flex;justify-content:space-between;gap:8px}
+.e1{grid-column:6 / span 3}
+.e2{grid-column:9 / span 2;margin-top:120px}
+.e3{grid-column:11 / span 2;margin-top:40px}
+.e3 .ph{aspect-ratio:2/3}
+
+/* about */
+.about{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:20px;row-gap:40px;padding-block:clamp(40px,6vw,80px) clamp(80px,10vw,140px)}
+.about .portrait{grid-column:1 / span 3;aspect-ratio:3/4}
+.about .bio{grid-column:5 / span 6;margin:0;font-family:var(--serif);font-weight:300;font-size:clamp(22px,2.1vw,30px);line-height:1.3;letter-spacing:-.005em}
+.about .bio em{color:var(--stone)}
+.lists{grid-column:5 / span 8;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;border-top:1px solid var(--hair);padding-top:18px}
+.lists ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px;font-size:14px}
+.lists a:hover{color:var(--stone)}
+.lists .tools{grid-column:1 / -1;display:grid;gap:12px;border-top:1px solid var(--hair);padding-top:18px;margin-top:6px}
+.tools.outside p{margin:0;font-size:15px;line-height:1.6;max-width:70ch}
+.tools-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 20px}
+.tools-g div{display:grid;gap:10px;align-content:start}
+.tools-g ul{display:flex!important;flex-wrap:wrap;gap:6px!important;margin:0!important}
+.tools-g li{border:1px solid var(--hair);border-radius:999px;padding:4px 11px;font-size:13px;line-height:1.3}
+@media (max-width:820px){.tools-g{grid-template-columns:1fr 1fr}}
+
+
+/* contact */
+.contact{border-top:1px solid var(--hair);padding-block:clamp(56px,8vw,120px) 32px;display:grid;gap:clamp(48px,7vw,100px)}
+.contact .big{font-family:var(--serif);font-weight:300;font-size:clamp(36px,7vw,112px);line-height:1;letter-spacing:-.03em;word-break:break-word}
+.contact .big a{background:linear-gradient(currentColor,currentColor) 0 100% / 0 1px no-repeat;transition:background-size .5s ease}
+.contact .big a:hover{background-size:100% 1px}
+.contact .addr{font-size:15px;user-select:all}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+.foot .gc{width:56px;height:56px}
+
+@media (max-width:820px){
+  .hero h1{grid-column:1 / -1}
+  .hero .main{grid-column:3 / -1;grid-row:2}
+  .hero .side{grid-column:1 / span 5;grid-row:3;margin-top:-22vw}
+  .hero .intro{grid-column:1 / -1;grid-row:4}
+  .p1,.p2,.p3,.p4,.p5,      .journal .intro{grid-column:1 / -1}
+  .e1{grid-column:1 / span 7}
+  .e2{grid-column:8 / -1;margin-top:80px}
+  .e3{grid-column:3 / span 7;margin-top:0}
+  .about .portrait{grid-column:1 / span 7}
+  .about .bio,.lists{grid-column:1 / -1}
+  .bleed{aspect-ratio:4/3}
+  .wg-head{grid-column:1 / -1;position:static}
+  .wgroup .a,.wgroup.flip .a{grid-column:1 / span 9;margin-top:0}
+  .wgroup .b,.wgroup.flip .b{grid-column:4 / -1;margin-top:0}
+  .wgroup .solo,.wgroup.flip .solo{grid-column:1 / -1}
+  .wgroup .mid{grid-column:1 / span 10}
+  .wgroup .t1{grid-column:1 / span 9}
+  .wgroup .t2{grid-column:5 / -1;margin-top:0}
+  .wgroup .t3{grid-column:1 / -1}
+  .photo-intro{grid-column:1 / -1;grid-row:auto}
+  .f1{grid-column:1 / span 8;grid-row:auto}
+  .f2{grid-column:9 / -1;grid-row:auto;align-self:end}
+  .f3{grid-column:1 / span 5;grid-row:auto}
+  .f4{grid-column:6 / -1;grid-row:auto;margin-top:8vw}
+  .f5{grid-column:1 / -1;grid-row:auto}
+  .film-feature,.film-list{grid-column:1 / -1}
+  .case-head h2,.case-head p{grid-column:1 / -1}
+  .rail-ctrl{grid-column:1 / -1;justify-self:start}
+  .slide img,.slide video{height:min(62vw,300px)}
+  .prints-intro{grid-column:1 / -1}
+  .r1{grid-column:2 / -1}
+  .r2{grid-column:1 / span 6}
+  .r3{grid-column:7 / -1;margin-top:12vw}
+  .r4{grid-column:1 / span 6;margin-top:0}
+  .r5{grid-column:7 / -1;margin-top:12vw}
+  .dope-intro{grid-column:1 / -1}
+  .d1{grid-column:1 / span 7}
+  .d2{grid-column:8 / -1;margin-top:12vw}
+  .d3{grid-column:1 / span 5;margin-top:0}
+  .d4{grid-column:6 / -1;margin-top:8vw}
+}
+@media (max-width:520px){
+  nav{display:none}
+  .brand span{display:none}
+  .lists{grid-template-columns:1fr 1fr}
+}
+
+
+/* services: six cells sharing hairlines, not cards */
+#services{padding-bottom:clamp(80px,10vw,150px)}
+.svc-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:20px;row-gap:16px;align-items:end;padding-block:clamp(36px,5vw,70px) clamp(28px,3vw,44px)}
+.svc-head h2{grid-column:1 / span 5;margin:0;font-family:var(--serif);font-weight:300;font-size:clamp(36px,4.6vw,68px);line-height:1;letter-spacing:-.025em}
+.svc-head p{grid-column:7 / span 5;margin:0;color:var(--stone);font-size:14px;max-width:46ch}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--hair);border-left:1px solid var(--hair)}
+.svc a{border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:clamp(22px,2.4vw,36px);display:grid;grid-template-rows:auto 1fr auto;gap:12px;min-height:clamp(210px,19vw,270px);min-width:0;transition:background-color .4s ease}
+.svc a:hover{background:color-mix(in srgb,var(--frame) 60%,transparent)}
+.svc h3{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(22px,2vw,30px);letter-spacing:-.01em;line-height:1.1}
+.svc p{margin:0;color:var(--stone);font-size:14px;max-width:38ch}
+.svc .seen{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:14px;border-top:1px solid var(--hair)}
+.svc .seen .label{min-width:0}
+.svc .arrow{flex:none;width:34px;height:6px;opacity:.5;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .3s}
+.svc a:hover .arrow{transform:translateX(6px);opacity:1}
+@media (max-width:900px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.svc-head h2,.svc-head p{grid-column:1 / -1}}
+@media (max-width:560px){.svc{grid-template-columns:1fr}.svc a{min-height:0}}
+
+.hero .intro{display:grid;gap:16px}
+.hero .intro p{margin:0;color:var(--stone);font-size:14px}
+.hero .intro b{color:var(--ink);font-weight:500}
+.avail{display:flex;align-items:center;gap:10px}
+.avail .dot{width:7px;height:7px;border-radius:50%;background:var(--ink);flex:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--ink) 12%,transparent)}
+.exp li{display:grid;gap:1px}
+.exp b{font-weight:500}
+.exp span{color:var(--stone);font-size:13px}
+.exp .yrs{font-size:10px;margin-top:2px;font-variant-numeric:tabular-nums}
+.lists ul.exp{gap:10px}
+.contact-note{margin:0;color:var(--stone);font-size:15px;max-width:52ch}
+
+.case-copy{grid-column:5 / span 5;display:grid;gap:16px;min-width:0}
+.case-copy p{margin:0;color:var(--stone);font-size:14px;max-width:52ch}
+.case-links{display:flex;flex-wrap:wrap;gap:10px 28px}
+.go{display:inline-flex;align-items:center;gap:12px;font-size:13px}
+.go:hover .arrow{transform:translateX(6px)}
+.dope-intro .go,.prints-intro .go{margin-top:4px}
+@media (max-width:820px){.case-copy{grid-column:1 / -1}}
+
+/* menu: three-bar button and a dropdown panel */
+.burger{appearance:none;background:transparent;border:1px solid var(--hair);color:var(--ink);width:40px;height:34px;border-radius:999px;display:inline-grid;align-content:center;justify-items:center;gap:4px;cursor:pointer;padding:0;transition:border-color .3s}
+.burger:hover{border-color:var(--ink)}
+.burger:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+.burger span{display:block;width:16px;height:1.5px;background:currentColor;transition:transform .35s cubic-bezier(.2,.7,.2,1),opacity .2s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
+.menu{position:absolute;right:0;top:calc(100% - 6px);z-index:40;width:min(400px,100%);background:var(--paper);border:1px solid var(--hair);box-shadow:0 24px 48px -28px rgb(0 0 0 / .35);padding:10px 22px 20px;display:grid;animation:menuIn .3s cubic-bezier(.2,.7,.2,1)}
+@keyframes menuIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.m-top{appearance:none;background:none;border:0;border-bottom:1px solid var(--hair);color:var(--ink);font:inherit;font-family:var(--serif);font-weight:300;font-size:28px;letter-spacing:-.015em;line-height:1.1;text-align:left;padding:14px 0;width:100%;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:padding .3s ease}
+a.m-top:hover,.m-top:hover{padding-left:6px}
+.m-top:focus-visible,.m-sub a:focus-visible,.m-small a:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
+.chev{width:9px;height:9px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);transition:transform .3s}
+.m-top[aria-expanded="true"] .chev{transform:rotate(-135deg) translate(-2px,-2px)}
+.m-sub{list-style:none;margin:0;padding:8px 0 14px;border-bottom:1px solid var(--hair);display:grid;gap:2px}
+.m-sub a{display:block;padding:6px 0;font-size:15px;color:var(--stone);transition:color .2s,padding .3s}
+.m-sub a:hover{color:var(--ink);padding-left:6px}
+.m-sub .all a{display:inline-flex;align-items:center;gap:10px;color:var(--ink);font-size:13px;margin-top:4px}
+.m-sub .arrow{width:26px;height:5px}
+.m-small{display:flex;gap:24px;padding-top:16px;font-size:13px}
+.m-small a{color:var(--stone)}
+.m-small a:hover{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.menu{animation:none}}
+
+.wgroup .film-list{margin-top:0}
+#w-film .film-list.t2{grid-column:4 / -1;margin-top:0}
+@media (max-width:820px){#w-film .film-list.t2{grid-column:1 / -1}}
+.wgroup .film-list .go{margin-top:4px}
+.wgroup .film-feature h4{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(20px,1.8vw,26px);line-height:1.15}
+.wgroup .t3{margin-top:clamp(16px,3vw,40px)}
+.wgroup .adw{grid-column:4 / span 8;margin-bottom:clamp(24px,4vw,56px)}
+#w-brand .adw{grid-column:4 / -1;margin-bottom:0}
+#w-brand .t3{grid-column:7 / span 6;margin-top:0}
+#w-graphic .adw{margin-bottom:0}
+#w-graphic .pst{grid-column:8 / span 4;width:84%}
+@media (max-width:820px){#w-graphic .pst{grid-column:3 / -1}}
+@media (max-width:820px){#w-photo .t1{grid-column:1 / -1}}
+
+/* Social content: best performing posts with their results (placeholders until the work is added) */
+.soc{grid-column:4 / -1;display:grid;gap:22px;margin-top:clamp(28px,4vw,56px);min-width:0}
+.soc-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;border-top:1px solid var(--hair);padding-top:14px}
+.soc-head h4{margin:6px 0 0;font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.6vw,40px);line-height:1.05;letter-spacing:-.02em}
+.soc-head p{margin:0;color:var(--stone);font-size:13px;max-width:38ch}
+.soc-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;border-block:1px solid var(--hair);padding-block:16px}
+.soc-sum div{display:grid;gap:2px;min-width:0}
+.soc-sum b{font-family:var(--serif);font-weight:300;font-size:clamp(28px,3vw,46px);line-height:1;letter-spacing:-.02em}
+.soc-sum .tbc,.soc-st .tbc{color:var(--stone);opacity:.55}
+.soc-row{display:flex;gap:20px;align-items:start;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain}
+.soc-row::-webkit-scrollbar{display:none}
+.soc-row .soc-card{flex:0 0 calc((100% - 60px) / 4);scroll-snap-align:start}
+.soc-m:has(img){aspect-ratio:386/515;border:0;background:var(--frame)}
+.soc-m:has(img)::before{display:none}
+.soc-phones{margin:0;max-width:720px}
+.soc-phones a{display:block;overflow:hidden}.soc-phones a img{transition:transform 1.2s var(--ease-out,ease)}.soc-phones a:hover img{transform:scale(1.03)}
+.soc-phones img{display:block;width:100%;height:auto;background:#e3e5e6}
+.soc-row:has(.soc-shot) .soc-card{flex-basis:calc((100% - 40px) / 3)}
+.soc-m.soc-shot{aspect-ratio:900/1948;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px var(--hair)}
+.soc-foot{display:flex;align-items:center;gap:16px}
+.soc-bar{flex:1;height:1px;background:var(--hair);position:relative;overflow:hidden}
+.soc-bar i{position:absolute;inset:0 auto 0 0;width:var(--w,30%);left:var(--x,0);background:var(--ink);transition:left .4s,width .4s}
+.soc-btns{display:flex;gap:8px}
+.soc-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--hair);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:border-color .3s,opacity .3s,transform .2s}
+.soc-btn:hover:not(:disabled){border-color:var(--ink)}
+.soc-btn:disabled{opacity:.3;cursor:default}
+.soc-btn .arrow{width:22px;height:5px}
+.soc-btn.prev .arrow{transform:scaleX(-1)}
+.soc-card{display:grid;gap:12px;align-content:start;min-width:0;margin:0}
+.soc-m{position:relative;aspect-ratio:4/5;display:grid;place-items:center;align-content:center;gap:12px;background:var(--plate,var(--frame));border:1px dashed color-mix(in srgb,var(--ink) 22%,transparent);overflow:hidden;isolation:isolate}
+.soc-m::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ink);opacity:.06;-webkit-mask:url(media/topo.svg) center/cover no-repeat;mask:url(media/topo.svg) center/cover no-repeat}
+.soc-m svg{width:30px;height:30px;color:var(--stone)}
+.soc-m .label{text-align:center}
+.soc-chip{position:absolute;left:10px;top:10px;background:color-mix(in srgb,var(--paper) 90%,transparent);border-radius:999px;padding:3px 9px}
+.soc-m img,.soc-m video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.soc-cap{display:grid;gap:2px}
+.soc-cap b{font-weight:500;font-size:14px}
+.soc-st{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin:0;border-top:1px solid var(--hair);padding-top:10px}
+.soc-st div{display:grid;gap:0}
+.soc-st dd{margin:0;font-size:15px;font-variant-numeric:tabular-nums}
+@media (max-width:820px){
+  .soc{grid-column:1 / -1}
+  .soc-sum{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .soc-row{gap:14px;margin-right:calc(var(--gutr,20px) * -1);padding-right:var(--gutr,20px)}
+  .soc-row .soc-card,.soc-row:has(.soc-shot) .soc-card{flex:0 0 62%}
+}
+/* Story ad on an iPhone, same studio sweep as the laptop scenes */
+.ig-screen{position:absolute;left:38.934%;top:8.294%;width:22.132%;height:77.332%;border-radius:13.549% / 6.204%;overflow:hidden;background:#000;container-type:inline-size;color:#fff;font-family:Inter,-apple-system,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.ig-screen.p1{left:23.284%}.ig-screen.p2{left:54.584%}
+.ig-screen::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(118deg,rgb(255 255 255 / .10) 0%,rgb(255 255 255 / .03) 32%,transparent 46%)}
+.ig-screen svg{display:block;width:100%;height:100%;fill:currentColor}
+.ig-isl{position:absolute;z-index:4;left:50%;top:2.9cqw;width:31cqw;height:9.2cqw;margin-left:-15.5cqw;border-radius:99px;background:#000}
+.ig-sb{position:absolute;top:0;left:0;right:0;height:15cqw;display:flex;align-items:center;justify-content:space-between;padding:0 7.5cqw 0 10.5cqw;font-weight:600;font-size:4.3cqw;letter-spacing:-.01em}
+.ig-sb b{font-weight:600;margin-top:.4cqw}
+.ig-si{display:flex;align-items:center;gap:1.4cqw}
+.ig-si .sig{width:4.6cqw;height:3.1cqw}.ig-si .wifi{width:4.4cqw;height:3.2cqw}
+.ig-bat{position:relative;width:6.6cqw;height:3.2cqw;border:.35cqw solid rgb(255 255 255 / .45);border-radius:1cqw;padding:.35cqw}
+.ig-bat::before{content:"";display:block;height:100%;width:78%;background:#fff;border-radius:.45cqw}
+.ig-bat::after{content:"";position:absolute;right:-1.15cqw;top:50%;width:.6cqw;height:1.3cqw;margin-top:-.65cqw;border-radius:0 .4cqw .4cqw 0;background:rgb(255 255 255 / .45)}
+.ig-media{position:absolute;left:0;right:0;top:15cqw;height:177.8cqw;border-radius:2.6cqw;overflow:hidden;background:#111}
+.ig-screen .ig-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ig-media::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:26cqw;background:linear-gradient(rgb(0 0 0 / .38),transparent);pointer-events:none}
+.ig-prog{position:absolute;z-index:2;left:2.4cqw;right:2.4cqw;top:2cqw;height:.6cqw;border-radius:9px;background:rgb(255 255 255 / .35);overflow:hidden}
+.ig-prog i{display:block;height:100%;width:calc(var(--p,0) * 100%);background:#fff}
+.ig-hd{position:absolute;z-index:2;left:3.2cqw;right:2.6cqw;top:5cqw;display:flex;align-items:center;gap:2.4cqw}
+.ig-av{flex:none;display:grid;place-items:center;width:8.6cqw;height:8.6cqw;border-radius:50%;background:#fff;color:#111;font:800 2.05cqw/0.82 Inter,Arial,sans-serif;letter-spacing:-.04em;text-align:center}
+.ig-nm{display:grid;line-height:1.2}.ig-nm b{font-weight:600;font-size:3.5cqw}.ig-nm span{font-size:3cqw;opacity:.9}
+.ig-hd .ig-x{margin-left:auto;display:flex;gap:4cqw;align-items:center}.ig-hd .ig-x span{width:5.4cqw;height:5.4cqw}
+.ig-cta{position:absolute;z-index:2;left:50%;bottom:5cqw;transform:translateX(-50%);display:flex;align-items:center;gap:1.6cqw;white-space:nowrap;background:#fff;color:#111;border-radius:2.4cqw;padding:2.2cqw 4.4cqw;font-weight:600;font-size:3.6cqw;box-shadow:0 .5cqw 2cqw rgb(0 0 0 / .18)}
+.ig-cta span{width:4cqw;height:4cqw}
+.ig-ft{position:absolute;left:3.4cqw;right:3.6cqw;top:196cqw;display:flex;align-items:center;gap:4cqw}
+.ig-msg{flex:1;height:10.6cqw;display:flex;align-items:center;padding:0 4.4cqw;border:1px solid rgb(255 255 255 / .55);border-radius:99px;font-size:3.6cqw;color:rgb(255 255 255 / .92)}
+.ig-ft .ig-ic{flex:none;width:6.6cqw;height:6.6cqw}
+.ig-home{position:absolute;left:50%;bottom:2.2cqw;width:35cqw;height:1.35cqw;margin-left:-17.5cqw;border-radius:9px;background:#fff}
+/* paid social ads, running as an in-stream ad on a YouTube-style watch page, on a laptop */
+.yt-scene{position:relative;background:#e6e8e8}
+.car-s.bro-s{position:relative;background:transparent!important;overflow:hidden}
+.ads-car:has(.bro-s){background:transparent}
+.car-s.bro-s img{position:absolute!important;inset:0!important;margin:auto;width:auto!important;height:100%!important;max-width:100%;object-fit:contain!important}
+.yt-scene .yt-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ads-car .car-count,.car-s.yt-scene figcaption{top:auto!important;bottom:14px!important}
+@media (max-width:520px){.car-s.yt-scene figcaption{display:none}}
+.yt-screen{position:absolute;left:19.521%;top:8.047%;width:60.794%;height:63.361%;overflow:hidden;background:#0f0f0f;container-type:inline-size}
+.yt{height:100%;display:flex;flex-direction:column;color:#f1f1f1;font-family:Roboto,Arial,sans-serif;font-size:1.25cqw;line-height:1.35}
+.yt svg{width:100%;height:100%;fill:currentColor;display:block}
+.yt-ic{width:2.1cqw;height:2.1cqw;flex:none;color:#f1f1f1}
+.yt-top{display:flex;align-items:center;gap:1.6cqw;padding:.9cqw 1.8cqw;height:4.6cqw}
+.yt-sbox{flex:0 1 44%;margin-left:auto;display:flex;height:3cqw;border:1px solid #303030;border-radius:99px;overflow:hidden;background:#121212}
+.yt-q{flex:1;padding:0 1.4cqw;display:flex;align-items:center;color:#f1f1f1;font-size:1.3cqw}
+.yt-sbtn{width:5cqw;background:#222;border-left:1px solid #303030;padding:.6cqw 1.6cqw;color:#f1f1f1}
+.yt-circ{width:3cqw;height:3cqw;padding:.55cqw;border-radius:50%;background:#272727;margin-right:auto}
+.yt-right{display:flex;align-items:center;gap:1.6cqw}
+.yt-create{display:flex;align-items:center;gap:.4cqw;background:#272727;border-radius:99px;padding:.6cqw 1.2cqw .6cqw .8cqw;font-weight:500;font-size:1.2cqw}
+.yt-create svg{width:1.8cqw;height:1.8cqw}
+.yt-me{width:2.6cqw;height:2.6cqw;border-radius:50%;background:#4D6F82 url(media/gc-mark.png) center/58% no-repeat}
+.yt-main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 30%;gap:1.8cqw;padding:.4cqw 1.8cqw 0;min-height:0}
+.yt-player{position:relative;aspect-ratio:16/9;background:#000;border-radius:1cqw;overflow:hidden}
+.yt-player video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.yt-adcard{position:absolute;left:1.4cqw;bottom:5.6cqw;display:flex;align-items:center;gap:.9cqw;background:rgb(0 0 0 / .62);border-radius:.8cqw;padding:.7cqw .9cqw;font-size:1.05cqw}
+.yt-adcard b{display:block;font-weight:500}.yt-adcard em{font-style:normal;color:#ccc;font-size:.95cqw}
+.yt-adlogo{display:grid;place-items:center;width:2.8cqw;height:2.8cqw;border-radius:.4cqw;background:#fff;color:#111;font:700 .78cqw/0.9 Roboto,Arial,sans-serif;font-style:normal;text-align:center}
+.yt-visit{background:#3ea6ff;color:#0f0f0f;border-radius:99px;padding:.45cqw 1cqw;font-weight:500;margin-left:.6cqw}
+.yt-skip{position:absolute;right:0;bottom:5.6cqw;display:flex;align-items:center;gap:.5cqw;background:rgb(0 0 0 / .7);border:1px solid rgb(255 255 255 / .35);border-right:0;padding:.7cqw 1.2cqw .7cqw 1.4cqw;font-size:1.2cqw;font-weight:500}
+.yt-skip svg{width:1.6cqw;height:1.6cqw}
+.yt-player::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(transparent,rgb(0 0 0 / .55));pointer-events:none}
+.yt-bar{position:absolute;z-index:1;left:1.2cqw;right:1.2cqw;bottom:3.6cqw;height:.35cqw;background:rgb(255 255 255 / .25)}
+.yt-bar i{display:block;height:100%;width:calc(var(--p,0) * 100%);background:#fc0}
+.yt-ctl{position:absolute;z-index:1;left:1cqw;right:1cqw;bottom:.7cqw;display:flex;align-items:center;gap:1.3cqw;font-size:1.1cqw}
+.yt-ctl .yt-ic{width:2cqw;height:2cqw}
+.yt-spon{color:#fff}.yt-spon b{color:#fc0;font-weight:500}
+.yt-gap{flex:1}
+.yt-title{display:block;margin:1.1cqw 0 .8cqw;font-size:1.7cqw;font-weight:700;line-height:1.25}
+.yt-ch{display:flex;align-items:center;gap:1cqw}
+.yt-av{display:grid;place-items:center;width:3cqw;height:3cqw;border-radius:50%;background:#c58b5a;color:#fff;font-style:normal;font-weight:500;font-size:1.4cqw}
+.yt-chn{display:grid}.yt-chn b{font-weight:500;font-size:1.25cqw}.yt-chn em{font-style:normal;color:#aaa;font-size:1cqw}
+.yt-sub{background:#f1f1f1;color:#0f0f0f;border-radius:99px;padding:.6cqw 1.3cqw;font-weight:500;margin-left:1cqw}
+.yt-pill{display:flex;align-items:center;gap:.6cqw;background:#272727;border-radius:99px;padding:.5cqw 1.1cqw;font-weight:500;font-size:1.1cqw}
+.yt-pill svg{width:1.7cqw;height:1.7cqw}
+.yt-sep{width:1px;height:1.8cqw;background:#555}
+.yt-dis svg{transform:rotate(180deg)}
+.yt-dot{padding:.5cqw}
+.yt-desc{margin-top:1cqw;background:#272727;border-radius:.9cqw;padding:.9cqw 1.1cqw;font-size:1.1cqw;color:#f1f1f1}
+.yt-cm{display:flex;gap:2cqw;align-items:center;margin-top:1.4cqw;font-size:1.4cqw}.yt-cm b{font-weight:700}.yt-sort{font-size:1.1cqw;font-weight:500}
+.yt-add{display:flex;align-items:center;gap:1cqw;margin-top:1.1cqw}.yt-add span{flex:1;border-bottom:1px solid #3f3f3f;padding-bottom:.4cqw;color:#aaa;font-size:1.1cqw}
+.yt-add .yt-me{width:3cqw;height:3cqw}
+.yt-side{display:grid;gap:.9cqw;align-content:start;min-width:0}
+.yt-chips{display:flex;gap:.7cqw;overflow:hidden;white-space:nowrap}
+.yt-chips span{background:#272727;border-radius:.7cqw;padding:.45cqw .9cqw;font-size:1.05cqw;font-weight:500}
+.yt-chips .on{background:#f1f1f1;color:#0f0f0f}
+.yt-up{display:grid;grid-template-columns:47% minmax(0,1fr);gap:.8cqw;font-size:1.05cqw}
+.yt-th{position:relative;display:block}
+.yt-th img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:.7cqw;display:block}
+.yt-th i{position:absolute;right:.4cqw;bottom:.4cqw;background:rgb(0 0 0 / .8);border-radius:.3cqw;padding:0 .35cqw;font-style:normal;font-size:.85cqw;font-weight:500}
+.yt-up b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:500;line-height:1.3}
+.yt-up span{color:#aaa;font-size:.95cqw}
+.ads-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
+@media (max-width:820px){.ads-wrap{grid-template-columns:1fr}.bro-car{width:min(100%,420px)}}
+.ads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ads figure{margin:0;min-width:0}
+.ads .ad{grid-column:span 2;aspect-ratio:16/9}
+.ads .ad video{display:block;width:100%;height:100%}
+.ads .bro{aspect-ratio:3/4;background:var(--frame);overflow:hidden}
+.ads .bro img{display:block;width:100%;height:100%;object-fit:cover}
+@media (max-width:820px){.ads{grid-template-columns:repeat(2,minmax(0,1fr))}.ads .ad{grid-column:1 / -1}}
+#w-product .adw{grid-column:5 / -1;margin-bottom:0}
+#w-product .t3{grid-column:4 / span 6;margin-top:0}
+@media (max-width:820px){#w-product .adw,#w-product .t3,#w-brand .t3,#w-brand .adw,#w-graphic .adw{grid-column:1 / -1}}
+#w-film .film-feature.t1{grid-column:4 / span 5}
+@media (max-width:820px){.wgroup .adw,#w-film .film-feature.t1{grid-column:1 / -1}}
+/* project carousels in Selected work */
+.play-s{position:relative;background:#000}
+.play-s video{object-fit:contain}
+.play-s figcaption{position:absolute;right:12px;top:12px;background:color-mix(in srgb,var(--paper) 90%,transparent);color:var(--ink);padding:4px 9px;border-radius:999px;pointer-events:none}
+.car:has(.play-s) .car-btn{top:42%}
+.car:has(.play-s) .car-count{bottom:auto;top:12px}
+
+.car{position:relative;overflow:hidden;background:var(--frame);max-width:100%}
+.car-track{display:flex;height:100%;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
+.car-track::-webkit-scrollbar{display:none}
+.car-track:focus-visible{outline:1px solid var(--ink);outline-offset:-1px}
+.car-s{flex:0 0 100%;height:100%;margin:0;scroll-snap-align:start;scroll-snap-stop:always}
+.car-s img,.car-s video{display:block;width:100%;height:100%;object-fit:cover}
+.car-s.c img{object-fit:contain;padding:5%}
+.car-btn{position:absolute;top:50%;width:44px;height:44px;margin-top:-22px;border-radius:50%;border:0;background:color-mix(in srgb,var(--paper) 90%,transparent);color:var(--ink);display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .3s,transform .3s}
+.car-btn.prev{left:12px}.car-btn.next{right:12px}
+.car-btn .arrow{width:22px;height:5px}
+.car-btn.prev .arrow{transform:scaleX(-1)}
+.car:hover .car-btn:not(:disabled),.car-btn:focus-visible{opacity:1}
+.car-btn:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
+.car-btn:disabled{opacity:0!important;pointer-events:none}
+.car-count{position:absolute;left:12px;bottom:12px;background:color-mix(in srgb,var(--paper) 90%,transparent);color:var(--ink);padding:4px 9px;border-radius:999px;font-variant-numeric:tabular-nums;pointer-events:none}
+@media (hover:none),(pointer:coarse){.car-btn:not(:disabled){opacity:1;width:38px;height:38px;margin-top:-19px}}
+.proj-link{display:grid;gap:8px}
+.proj-link .meta{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.proj-link .go{margin-top:2px}
+.proj-link:hover .go .arrow{transform:translateX(6px)}
+.proj-link:hover h4{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+/* day / night switch */
+.hr{display:flex;align-items:center;gap:clamp(16px,3vw,36px)}
+.mode{appearance:none;border:1px solid var(--hair);background:transparent;color:var(--ink);border-radius:999px;padding:3px;display:inline-flex;gap:2px;font:inherit;font-size:12px;line-height:1;cursor:pointer;transition:border-color .3s}
+.mode:hover{border-color:var(--ink)}
+.mode:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+.mode span{padding:6px 11px;border-radius:999px;color:var(--stone);transition:background .35s,color .35s}
+.mode span.on{background:var(--ink);color:var(--paper)}
+body{transition:background-color .45s ease,color .45s ease}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<link rel="stylesheet" href="site.css">
+
+<div class="topbar on-hero">
+<div class="wrap">
+  <header>
+    <a class="brand" href="#top" aria-label="Grays Creative, home"><i class="gc" aria-hidden="true"></i><span>Grays Creative</span></a>
+    <div class="hr">
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="archive.html">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+      <button class="mode" type="button" aria-label="Switch to night mode"><span class="d on">Day</span><span class="n">Night</span></button>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+    <div class="menu" id="menu" hidden>
+      <div class="m-item">
+        <button class="m-top" type="button" aria-expanded="false" aria-controls="m-svc">Services <i class="chev" aria-hidden="true"></i></button>
+        <ul class="m-sub" id="m-svc" hidden>
+          <li><a href="#w-brand">Campaigns &amp; paid social</a></li><li><a href="#w-brand">Email, print &amp; web</a></li><li><a href="#w-partner">Events &amp; partnerships</a></li><li><a href="#w-film">Content creation &amp; management</a></li><li><a href="#w-graphic">Design &amp; illustration</a></li><li><a href="#w-photo">Photography</a></li><li class="all"><a href="#services">All services <i class="arrow" aria-hidden="true"></i></a></li>
+        </ul>
+      </div>
+      <a class="m-top" href="#work">Work</a>
+      <a class="m-top" href="gallery.html">Gallery</a>
+      <a class="m-top" href="archive.html">Projects</a>
+      <div class="m-small"><a href="#about">About</a><a href="#contact">Contact</a></div>
+    </div>
+  </header>
+</div>
+</div>
+
+<section class="hx" id="top" aria-label="Introduction">
+  <img class="hx-img" data-px=".1" src="media/hero-2400.jpg" srcset="media/hero-1200.jpg 1200w, media/hero-2400.jpg 2400w" sizes="100vw" width="2400" height="1600" fetchpriority="high" alt="A ski touring group small against a wide Alpine valley and snow-covered peaks">
+  <div class="hx-in wrap">
+    <div class="hx-grid">
+      <h1><span class="w"><span style="--i:0">Marketing,</span></span> <span class="w"><span style="--i:1">content</span></span> <span class="w"><span style="--i:2">and</span></span> <span class="w"><span style="--i:3">events</span></span> <span class="w"><span style="--i:4">for</span></span> <span class="w"><span style="--i:5"><em>travel,</em></span></span> <span class="w"><span style="--i:6"><em>outdoor</em></span></span> <span class="w"><span style="--i:7"><em>&amp;</em></span></span> <span class="w"><span style="--i:8"><em>snowsports.</em></span></span></h1>
+      <div class="hx-meta"><span>Ski touring · The Alps</span><span>Photo · Arthur Gray</span><span class="hx-cue">Scroll <i aria-hidden="true"></i></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap lede-band" aria-label="About in brief">
+  <p class="lede"><b>Arthur Gray.</b> Three-plus years of marketing, events and partnerships experience across in-house, freelance and leadership roles. At the Ski Club of Great Britain I work across campaigns, supplier partnerships, operations and product development, and the ads I scripted and edited became the Club&rsquo;s best-performing of the year. Elsewhere I&rsquo;ve negotiated a 1,600-person joint university ski trip, launched weekly events at a Canadian ski resort, designed for snowsports brands across the Alps, grown a travel YouTube channel to 137k total all-time views, and more.</p>
+  <div class="side">
+    <p class="avail"><span class="dot" aria-hidden="true"></span><span class="label">Marketing, events and content for travel, outdoor and snowsports</span></p>
+    <div class="lede-cta"><a class="go" href="#work">See the work <i class="arrow" aria-hidden="true"></i></a><a class="go" href="#contact">Get in touch <i class="arrow" aria-hidden="true"></i></a></div>
+  </div>
+</section>
+
+<section id="services" class="wrap topo" aria-labelledby="svc-h">
+  <div class="sec-head"><span class="label">What I do</span><span class="label">Travel · Outdoor · Snowsports</span></div>
+  <div class="svc-head">
+    <h2 id="svc-h">What I do</h2>
+    <p>I&rsquo;m a marketer who can also make the work: write the copy, cut the ad, shoot the photos and design the brochure. Trained in industrial design and happiest in the mountains, I bring that range to travel, outdoor and snowsports brands, from first idea to finished campaign.</p>
+  </div>
+  <div class="svc">
+    <a href="#w-brand">
+      <h3>Campaigns &amp; paid social</h3>
+      <p>Concepts, scripts and edits for paid ads, A/B tested and judged on the numbers, from awareness through to bookings.</p>
+      <span class="seen"><span class="label">Ski Club of GB</span><i class="arrow" aria-hidden="true"></i></span>
+    </a>
+    <a href="#w-brand">
+      <h3>Email, print &amp; web</h3>
+      <p>Weekly emails to 14k members, a 116-page holiday brochure and WordPress site content, written to sell the trip.</p>
+      <span class="seen"><span class="label">Freshtracks holidays</span><i class="arrow" aria-hidden="true"></i></span>
+    </a>
+    <a href="#w-partner">
+      <h3>Events &amp; partnerships</h3>
+      <p>Trips, socials and resort events planned, negotiated, promoted and run, from a 150-person welcome social to a 1,600-person ski trip.</p>
+      <span class="seen"><span class="label">Loughborough Sno · Big White</span><i class="arrow" aria-hidden="true"></i></span>
+    </a>
+    <a href="#w-film">
+      <h3>Content creation &amp; management</h3>
+      <p>YouTube films, reels and social channels, planned, shot, edited, posted and managed end to end.</p>
+      <span class="seen"><span class="label">Everygraycloud · Ski Club of GB</span><i class="arrow" aria-hidden="true"></i></span>
+    </a>
+    <a href="#w-graphic">
+      <h3>Design &amp; illustration</h3>
+      <p>Brochures, posters, park maps, websites and brand assets for snowsports events, carried across every channel.</p>
+      <span class="seen"><span class="label">Jibworx · Dope Snow</span><i class="arrow" aria-hidden="true"></i></span>
+    </a>
+    <a href="#w-photo">
+      <h3>Photography</h3>
+      <p>Ski touring, chalets, events and travel, shot for brochures, websites and social campaigns.</p>
+      <span class="seen"><span class="label">Ski Club of GB · Indonesia · North America</span><i class="arrow" aria-hidden="true"></i></span>
+    </a>
+  </div>
+</section>
+
+<section id="work" class="wrap">
+  <div class="sec-head"><span class="label">Selected work</span><span class="label">In-house, freelance &amp; personal</span></div>
+  <div class="work">
+    <div class="wgroup" id="w-brand">
+      <div class="wg-head"><h3>Marketing</h3><p>Paid social, email marketing, print and web for Freshtracks, the Ski Club&rsquo;s holiday programme.</p></div>
+      <div class="proj adw">
+        <div class="ads-wrap"><div class="car ads-car" style="aspect-ratio:16/10"><div class="car-track" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Paid social videos"><figure class="car-s yt-scene play-s"><img class="yt-bg" src="media/yt-scene.jpg" alt="" loading="lazy"><div class="yt-screen"><div class="yt"><div class="yt-top"><span class="yt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></span><div class="yt-sbox"><span class="yt-q">ski touring alps</span><span class="yt-sbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14.6 14.6l5.6 5.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg></span></div><span class="yt-ic yt-circ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11h-2z"/></svg></span><span class="yt-right"><span class="yt-create"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11h-7V4h-2v7H4v2h7v7h2v-7h7z"/></svg>Create</span><span class="yt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6V11a6 6 0 0 0-5-5.9V4a1 1 0 0 0-2 0v1.1A6 6 0 0 0 6 11v5l-2 2v1h16v-1l-2-2z"/></svg></span><i class="yt-me"></i></span></div><div class="yt-main"><div class="yt-col"><div class="yt-player"><video src="media/scgb-ad-v1.mp4" poster="media/scgb-ad-v1.jpg" muted loop autoplay playsinline preload="metadata" aria-label="Video 1 · Option A: Ski Club Freshtracks paid ad"></video><div class="yt-adcard"><i class="yt-adlogo">ski<br>club</i><span><b>Freshtracks holidays</b><em>skiclub.co.uk</em></span><span class="yt-visit">Visit site</span></div><span class="yt-skip">Skip <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18l8.5-6L6 6v12zm10-12v12h2V6h-2z"/></svg></span><div class="yt-bar"><i></i></div><div class="yt-ctl"><span class="yt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="yt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18l8.5-6L6 6v12zm10-12v12h2V6h-2z"/></svg></span><span class="yt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg></span><span class="yt-spon"><b>Sponsored</b> · <span class="yt-time">0:00</span></span><span class="yt-gap"></span><span class="yt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.3 7.3 0 0 0-1.7-1L15 3h-4l-.4 2.6a7.3 7.3 0 0 0-1.7 1l-2.5-1-2 3.5L4.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.3 7.3 0 0 0 1.7 1L11 21h4l.4-2.6a7.3 7.3 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></span><span class="yt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg></span></div></div><b class="yt-title">Ski touring the Alps | A week on skins with Freshtracks</b><div class="yt-ch"><i class="yt-av">E</i><span class="yt-chn"><b>Everygraycloud</b><em>Travel &amp; adventure</em></span><span class="yt-sub">Subscribe</span><span class="yt-gap"></span><span class="yt-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20h3V9H2v11zm19-10a2 2 0 0 0-2-2h-6.3l1-4.6v-.3c0-.4-.2-.8-.4-1L12.2 1 6.6 6.6A2 2 0 0 0 6 8v10a2 2 0 0 0 2 2h9a2 2 0 0 0 1.8-1.2l3-7c.1-.3.2-.5.2-.8v-1z"/></svg><span class="yt-sep"></span><span class="yt-dis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20h3V9H2v11zm19-10a2 2 0 0 0-2-2h-6.3l1-4.6v-.3c0-.4-.2-.8-.4-1L12.2 1 6.6 6.6A2 2 0 0 0 6 8v10a2 2 0 0 0 2 2h9a2 2 0 0 0 1.8-1.2l3-7c.1-.3.2-.5.2-.8v-1z"/></svg></span></span><span class="yt-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 9V5l7 7-7 7v-4.1c-5 0-8.5 1.6-11 5.1 1-5 4-10 11-11z"/></svg>Share</span><span class="yt-pill yt-dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg></span></div><div class="yt-desc">Skins on, phones off. A week of ski touring with a guide, a group and a hut at the end of each day.</div><div class="yt-cm"><b>Comments</b><span class="yt-sort">Sort by</span></div><div class="yt-add"><i class="yt-me"></i><span>Add a comment…</span></div></div><div class="yt-side"><div class="yt-chips"><span class="on">All</span><span>From Everygraycloud</span><span>Skiing</span><span>Travel</span></div><div class="yt-up"><span class="yt-th"><img src="media/tr-pink-aerial.jpg" alt="" loading="lazy"><i>22:14</i></span><div><b>Lombok, raw and uncut | Backpacking Indonesia EP12</b><span>Everygraycloud</span></div></div><div class="yt-up"><span class="yt-th"><img src="media/sea-cliffs-bougainvillea.jpg" alt="" loading="lazy"><i>13:52</i></span><div><b>Bali's hidden gems | Nusa Penida, Lovina, Munduk | EP9</b><span>Everygraycloud</span></div></div><div class="yt-up"><span class="yt-th"><img src="media/sea-rice-pool.jpg" alt="" loading="lazy"><i>12:20</i></span><div><b>The heart of Bali's activities and culture | Ubud | EP8</b><span>Everygraycloud</span></div></div><div class="yt-up"><span class="yt-th"><img src="media/sea-freedive.jpg" alt="" loading="lazy"><i>10:05</i></span><div><b>Swimming with whale sharks | Backpacking Indonesia</b><span>Everygraycloud</span></div></div><div class="yt-up"><span class="yt-th"><img src="media/na-salt-flats-wide.jpg" alt="" loading="lazy"><i>18:40</i></span><div><b>North America road trip | Vancouver to San Diego and back by van</b><span>Everygraycloud</span></div></div><div class="yt-up"><span class="yt-th"><img src="media/tr-volcano-sunset.jpg" alt="" loading="lazy"><i>9:12</i></span><div><b>Sunset over the reef | Backpacking Indonesia</b><span>Everygraycloud</span></div></div></div></div></div></div></figure><figure class="car-s yt-scene play-s"><img class="yt-bg" src="media/yt-scene.jpg" alt="" loading="lazy"><div class="yt-screen"><div class="yt"><div class="yt-top"><span class="yt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></span><div class="yt-sbox"><span class="yt-q">ski touring alps</span><span class="yt-sbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14.6 14.6l5.6 5.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg></span></div><span class="yt-ic yt-circ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11h-2z"/></svg></span><span class="yt-right"><span class="yt-create"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11h-7V4h-2v7H4v2h7v7h2v-7h7z"/></svg>Create</span><span class="yt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6V11a6 6 0 0 0-5-5.9V4a1 1 0 0 0-2 0v1.1A6 6 0 0 0 6 11v5l-2 2v1h16v-1l-2-2z"/></svg></span><i class="yt-me"></i></span></div><div class="yt-main"><div class="yt-col"><div class="yt-player"><video src="media/scgb-ad-v2.mp4" poster="media/scgb-ad-v2.jpg" muted loop autoplay playsinline preload="metadata" aria-label="Video 2 · Option 3: Ski Club Freshtracks paid ad"></video><div class="yt-adcard"><i class="yt-adlogo">ski<br>club</i><span><b>Freshtracks holidays</b><em>skiclub.co.uk</em></span><span class="yt-visit">Visit site</span></div><span class="yt-skip">Skip <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18l8.5-6L6 6v12zm10-12v12h2V6h-2z"/></svg></span><div class="yt-bar"><i></i></div><div class="yt-ctl"><span class="yt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="yt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18l8.5-6L6 6v12zm10-12v12h2V6h-2z"/></svg></span><span class="yt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg></span><span class="yt-spon"><b>Sponsored</b> · <span class="yt-time">0:00</span></span><span class="yt-gap"></span><span class="yt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.3 7.3 0 0 0-1.7-1L15 3h-4l-.4 2.6a7.3 7.3 0 0 0-1.7 1l-2.5-1-2 3.5L4.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.3 7.3 0 0 0 1.7 1L11 21h4l.4-2.6a7.3 7.3 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></span><span class="yt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg></span></div></div><b class="yt-title">Ski touring the Alps | A week on skins with Freshtracks</b><div class="yt-ch"><i class="yt-av">E</i><span class="yt-chn"><b>Everygraycloud</b><em>Travel &amp; adventure</em></span><span class="yt-sub">Subscribe</span><span class="yt-gap"></span><span class="yt-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20h3V9H2v11zm19-10a2 2 0 0 0-2-2h-6.3l1-4.6v-.3c0-.4-.2-.8-.4-1L12.2 1 6.6 6.6A2 2 0 0 0 6 8v10a2 2 0 0 0 2 2h9a2 2 0 0 0 1.8-1.2l3-7c.1-.3.2-.5.2-.8v-1z"/></svg><span class="yt-sep"></span><span class="yt-dis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20h3V9H2v11zm19-10a2 2 0 0 0-2-2h-6.3l1-4.6v-.3c0-.4-.2-.8-.4-1L12.2 1 6.6 6.6A2 2 0 0 0 6 8v10a2 2 0 0 0 2 2h9a2 2 0 0 0 1.8-1.2l3-7c.1-.3.2-.5.2-.8v-1z"/></svg></span></span><span class="yt-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 9V5l7 7-7 7v-4.1c-5 0-8.5 1.6-11 5.1 1-5 4-10 11-11z"/></svg>Share</span><span class="yt-pill yt-dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg></span></div><div class="yt-desc">Skins on, phones off. A week of ski touring with a guide, a group and a hut at the end of each day.</div><div class="yt-cm"><b>Comments</b><span class="yt-sort">Sort by</span></div><div class="yt-add"><i class="yt-me"></i><span>Add a comment…</span></div></div><div class="yt-side"><div class="yt-chips"><span class="on">All</span><span>From Everygraycloud</span><span>Skiing</span><span>Travel</span></div><div class="yt-up"><span class="yt-th"><img src="media/tr-pink-aerial.jpg" alt="" loading="lazy"><i>22:14</i></span><div><b>Lombok, raw and uncut | Backpacking Indonesia EP12</b><span>Everygraycloud</span></div></div><div class="yt-up"><span class="yt-th"><img src="media/sea-cliffs-bougainvillea.jpg" alt="" loading="lazy"><i>13:52</i></span><div><b>Bali's hidden gems | Nusa Penida, Lovina, Munduk | EP9</b><span>Everygraycloud</span></div></div><div class="yt-up"><span class="yt-th"><img src="media/sea-rice-pool.jpg" alt="" loading="lazy"><i>12:20</i></span><div><b>The heart of Bali's activities and culture | Ubud | EP8</b><span>Everygraycloud</span></div></div><div class="yt-up"><span class="yt-th"><img src="media/sea-freedive.jpg" alt="" loading="lazy"><i>10:05</i></span><div><b>Swimming with whale sharks | Backpacking Indonesia</b><span>Everygraycloud</span></div></div><div class="yt-up"><span class="yt-th"><img src="media/na-salt-flats-wide.jpg" alt="" loading="lazy"><i>18:40</i></span><div><b>North America road trip | Vancouver to San Diego and back by van</b><span>Everygraycloud</span></div></div><div class="yt-up"><span class="yt-th"><img src="media/tr-volcano-sunset.jpg" alt="" loading="lazy"><i>9:12</i></span><div><b>Sunset over the reef | Backpacking Indonesia</b><span>Everygraycloud</span></div></div></div></div></div></div></figure><figure class="car-s yt-scene play-s ig-scene"><img class="yt-bg" src="media/ig-scene.jpg" alt="" loading="lazy"><div class="ig-screen"><div class="ig-sb"><b>9:41</b><span class="ig-si"><svg class="sig" viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg><svg class="wifi" viewBox="0 0 17 12" aria-hidden="true"><path d="M8.5 2.3c2.4 0 4.6.9 6.3 2.5l1.3-1.3A10.6 10.6 0 0 0 8.5.5 10.6 10.6 0 0 0 .9 3.5l1.3 1.3a8.9 8.9 0 0 1 6.3-2.5zm0 3.6c1.4 0 2.7.5 3.7 1.5l1.3-1.3a7 7 0 0 0-10 0l1.3 1.3c1-1 2.3-1.5 3.7-1.5zm0 3.4c-.6 0-1.1.2-1.4.6L8.5 11.3l1.4-1.4c-.3-.4-.8-.6-1.4-.6z"/></svg><i class="ig-bat"></i></span></div><i class="ig-isl"></i><div class="ig-media"><video src="media/scgb-ad-story.mp4" poster="media/scgb-ad-story.jpg" muted loop autoplay playsinline preload="metadata" aria-label="Ski Club Freshtracks paid ad, running as an Instagram story ad on an iPhone"></video><div class="ig-prog"><i></i></div><div class="ig-hd"><i class="ig-av">ski<br>club</i><span class="ig-nm"><b>skiclubgb</b><span>Sponsored</span></span><span class="ig-x"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg></span></span></div><span class="ig-cta"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4l-1.4 1.4M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.4-1.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>Learn more</span></div><div class="ig-ft"><span class="ig-msg">Send message</span><span class="ig-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.3 4.3 2.5h2c.7-1.2 2.1-2.5 4.3-2.5 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg></span><span class="ig-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3 10.2 13.4M21.5 3l-7 18-4.3-7.6L2.5 9.6z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></svg></span></div><i class="ig-home"></i></div></figure><figure class="car-s yt-scene play-s ig-scene"><img class="yt-bg" src="media/ig-scene.jpg" alt="" loading="lazy"><div class="ig-screen"><div class="ig-sb"><b>9:41</b><span class="ig-si"><svg class="sig" viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg><svg class="wifi" viewBox="0 0 17 12" aria-hidden="true"><path d="M8.5 2.3c2.4 0 4.6.9 6.3 2.5l1.3-1.3A10.6 10.6 0 0 0 8.5.5 10.6 10.6 0 0 0 .9 3.5l1.3 1.3a8.9 8.9 0 0 1 6.3-2.5zm0 3.6c1.4 0 2.7.5 3.7 1.5l1.3-1.3a7 7 0 0 0-10 0l1.3 1.3c1-1 2.3-1.5 3.7-1.5zm0 3.4c-.6 0-1.1.2-1.4.6L8.5 11.3l1.4-1.4c-.3-.4-.8-.6-1.4-.6z"/></svg><i class="ig-bat"></i></span></div><i class="ig-isl"></i><div class="ig-media"><video src="media/scgb-ad-story2.mp4" poster="media/scgb-ad-story2.jpg" muted loop autoplay playsinline preload="metadata" aria-label="Second Ski Club Freshtracks paid ad, running as an Instagram story ad on an iPhone"></video><div class="ig-prog"><i></i></div><div class="ig-hd"><i class="ig-av">ski<br>club</i><span class="ig-nm"><b>skiclubgb</b><span>Sponsored</span></span><span class="ig-x"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg></span></span></div><span class="ig-cta"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4l-1.4 1.4M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.4-1.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>Learn more</span></div><div class="ig-ft"><span class="ig-msg">Send message</span><span class="ig-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.3 4.3 2.5h2c.7-1.2 2.1-2.5 4.3-2.5 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg></span><span class="ig-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3 10.2 13.4M21.5 3l-7 18-4.3-7.6L2.5 9.6z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></svg></span></div><i class="ig-home"></i></div></figure><figure class="car-s mail-s"><img class="mail-bg" src="media/scgb-email-snow.jpg" alt="" loading="lazy"><span class="mail-tag label">Weekly email · The snow is here</span><div class="mlap"><div class="mlap-lid"><div class="mlap-scr"><div class="mail">
+<div class="mail-bar"><i></i><i></i><i></i><span class="mail-search">Search mail</span></div>
+<div class="mail-body"><aside class="mail-side"><b class="mail-compose">Compose</b><span class="on">Inbox <em>1</em></span><span>Starred</span><span>Sent</span><span>Drafts</span></aside>
+<div class="mail-read"><div class="mail-head"><b class="mail-subj">The snow is here&hellip; and there&rsquo;s still time to join us!</b><div class="mail-from"><span class="mail-av">sc</span><span><b>Ski Club Freshtracks</b><small>to me</small></span></div></div>
+<div class="mail-view"><video class="mail-v" src="media/scgb-email-snow.mp4" poster="media/scgb-email-snow.jpg" muted loop playsinline preload="none" aria-label="Screen recording scrolling through The snow is here email"></video><span class="mail-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg><em>Click to zoom</em></span><button type="button" class="mail-pp" aria-pressed="false" aria-label="Pause the email"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ps" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="pl" d="M8 5l11 7-11 7z"/></svg><span>Pause</span></button></div></div></div>
+</div></div></div><div class="mlap-base"></div></div></figure><figure class="car-s mail-s"><img class="mail-bg" src="media/scgb-email-touring.jpg" alt="" loading="lazy"><span class="mail-tag label">Weekly email · Ski touring levels</span><div class="mlap"><div class="mlap-lid"><div class="mlap-scr"><div class="mail">
+<div class="mail-bar"><i></i><i></i><i></i><span class="mail-search">Search mail</span></div>
+<div class="mail-body"><aside class="mail-side"><b class="mail-compose">Compose</b><span class="on">Inbox <em>1</em></span><span>Starred</span><span>Sent</span><span>Drafts</span></aside>
+<div class="mail-read"><div class="mail-head"><b class="mail-subj">Have it tour way! Find your perfect ski touring match</b><div class="mail-from"><span class="mail-av">sc</span><span><b>Ski Club Freshtracks</b><small>to me</small></span></div></div>
+<div class="mail-view"><video class="mail-v" src="media/scgb-email-touring.mp4" poster="media/scgb-email-touring.jpg" muted loop playsinline preload="none" aria-label="Screen recording scrolling through the ski touring levels email"></video><span class="mail-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg><em>Click to zoom</em></span><button type="button" class="mail-pp" aria-pressed="false" aria-label="Pause the email"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ps" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="pl" d="M8 5l11 7-11 7z"/></svg><span>Pause</span></button></div></div></div>
+</div></div></div><div class="mlap-base"></div></div></figure><figure class="car-s bro-s"><img src="media/scgb-bro-cover.jpg" alt="The Freshtracks brochure" loading="lazy"></figure><figure class="car-s bro-s"><img src="media/scgb-bro-touring.jpg" alt="Freshtracks brochure, touring section with my photography" loading="lazy"></figure><figure class="car-s bro-s"><img src="media/scgb-bro-spread-tour.jpg" alt="Freshtracks brochure, a touring trip spread" loading="lazy"></figure><figure class="car-s bro-s"><img src="media/scgb-bro-spread-group.jpg" alt="Freshtracks brochure, an off-piste trip spread" loading="lazy"></figure></div><button class="car-btn prev" type="button" aria-label="Previous video" disabled><i class="arrow" aria-hidden="true"></i></button><button class="car-btn next" type="button" aria-label="Next video"><i class="arrow" aria-hidden="true"></i></button><button class="car-snd" type="button" aria-pressed="false" aria-label="Turn sound on"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="none"/><path class="w" d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.4a8 8 0 0 1 0 11.2"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg><span>Sound off</span></button><span class="car-count label" aria-live="polite">1 / 10</span></div></div>
+        <a class="proj-link" href="ski-club.html"><span class="meta"><h4>Ski Club of Great Britain</h4><span class="label">In-house · 2025 &mdash; now</span></span><p><b>Paid social:</b> I conceived, scripted and edited two Freshtracks ads (footage by Perch Media), A/B tested as top-of-funnel awareness. Sep&ndash;Nov 2026 they were the Club&rsquo;s best-performing paid ads of the year.</p><p><b>Email marketing:</b> I create and write the weekly pre-season Freshtracks emails, sent to a 14.3k-member segment, building excitement for winter and then pushing specific holidays, from chalet weeks to ski touring.</p><p><b>Print &amp; web:</b> I co-wrote and restructured the 116-page Freshtracks brochure, shot photography for it, and help manage the Freshtracks website.</p><span class="go">See the full project <i class="arrow" aria-hidden="true"></i></span></a>
+        <dl class="pstats"><div><dt>3.95%</dt><dd>Ad click-through rate, twice the 1.93% Meta average</dd></div><div><dt>105k+</dt><dd>People reached by the ads each month</dd></div><div><dt>14.3k</dt><dd>Members on the weekly email list</dd></div><div><dt>116</dt><dd>Brochure pages</dd></div></dl>
+        <ul class="also"><li><a href="ski-club.html#paid-social">Paid social</a></li><li><a href="ski-club.html#emails">Email marketing</a></li><li><a href="ski-club.html#brochure">Brochure</a></li><li><a href="ski-club.html#snow-show">Snow Show</a></li><li><a href="ski-club.html#web">Website</a></li><li><a href="ski-club.html#touring">Photography</a></li></ul>
+      </div>
+    </div>
+    <div class="wgroup" id="w-partner">
+      <div class="wg-head"><h3>Events &amp; partnerships</h3><p>Trips, socials and resort events: planned, negotiated, promoted and run.</p></div>
+      <div class="proj a">
+        <div class="car" style="aspect-ratio:3/2"><div class="car-track" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Loughborough Snowsports"><figure class="car-s"><img src="media/snotour-phones.jpg" alt="SNO Tour on Instagram: profile, trip poster and treasure hunt posts" loading="lazy"></figure><figure class="car-s"><img src="media/vt-photo-01.jpg" alt="The Loughborough x Nottingham trip at La Folie Douce, Val Thorens" loading="lazy"></figure><figure class="car-s"><img src="media/vt-photo-09.jpg" alt="360 Val Thorens on the joint trip" loading="lazy"></figure><figure class="car-s c"><img src="media/sno-apres-icl.jpg" alt="Après x InnerCityLife event poster" loading="lazy"></figure><figure class="car-s c"><img src="media/sno-tiles.jpg" alt="Loughborough Sno social posts" loading="lazy"></figure></div><button class="car-btn prev" type="button" aria-label="Previous image" disabled><i class="arrow" aria-hidden="true"></i></button><button class="car-btn next" type="button" aria-label="Next image"><i class="arrow" aria-hidden="true"></i></button><span class="car-count label" aria-live="polite">1 / 5</span></div>
+        <a class="proj-link" href="loughborough-sno.html"><span class="meta"><h4>Loughborough Snowsports</h4><span class="label">Committee · 2021 &mdash; 24</span></span><p>Led an 11-person committee and a &pound;40k budget: membership up 46% and Most Sociable Club of the Year 2024. I launched SNO Tour, a sub-brand for the ski trip, then negotiated a joint trip with Nottingham: 1,600 places on a ~&pound;80k budget.</p><span class="go">Read more <i class="arrow" aria-hidden="true"></i></span></a>
+        <dl class="pstats"><div><dt>1,600</dt><dd>Places on the joint trip</dd></div><div><dt>+46%</dt><dd>Club membership</dd></div></dl>
+      </div>
+      <div class="proj b">
+        <div class="car" style="aspect-ratio:1/1"><div class="car-track" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Big White events"><figure class="car-s"><img src="media/bwe-poster.jpg" alt="Globe Alti-Afters event poster" loading="lazy"></figure><figure class="car-s"><img src="media/bwe-tent.jpg" alt="The weekend après at the Globe, Big White" loading="lazy"></figure><figure class="car-s"><img src="media/bwe-globe.jpg" alt="Inside the Globe" loading="lazy"></figure><figure class="car-s"><img src="media/bwe-dj1.jpg" alt="DJs at the midweek evening event" loading="lazy"></figure><figure class="car-s"><img src="media/bwe-sunset.jpg" alt="Sunset over Big White" loading="lazy"></figure></div><button class="car-btn prev" type="button" aria-label="Previous image" disabled><i class="arrow" aria-hidden="true"></i></button><button class="car-btn next" type="button" aria-label="Next image"><i class="arrow" aria-hidden="true"></i></button><span class="car-count label" aria-live="polite">1 / 5</span></div>
+        <a class="proj-link" href="big-white-events.html"><span class="meta"><h4>Globe Alti-Afters</h4><span class="label">Big White, Canada</span></span><p>A weekend après and a midweek evening event I launched during a season at Big White: 100+ guests a night and around $4,000 in sales per event.</p><span class="go">Read more <i class="arrow" aria-hidden="true"></i></span></a>
+        <dl class="pstats"><div><dt>100+</dt><dd>Guests a night</dd></div><div><dt>~$4k</dt><dd>Sales per event</dd></div></dl>
+      </div>
+    </div>
+    <div class="wgroup" id="w-film">
+      <div class="wg-head"><h3>Content creation &amp; management</h3><p>Travel films, reels and social channels, shot, edited, posted and grown by us.</p><dl class="pstats solo"><div><dt>137k</dt><dd>YouTube views</dd></div><div><dt>1,167</dt><dd>Hours watched</dd></div></dl></div>
+      
+      <div class="film-list t2">
+        <span class="label">Everygraycloud on YouTube</span>
+        <ol>
+          
+          <li><a href="https://www.youtube.com/watch?v=lwVqs4AM0jI" target="_blank" rel="noopener"><span class="label">Ep. 12</span><b>Lombok, raw and uncut</b><span class="label">Indonesia <i class="arrow" aria-hidden="true"></i></span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=xeSB0SAiHGA" target="_blank" rel="noopener"><span class="label">Ep. 9</span><b>Bali's hidden gems</b><span class="label">Bali <i class="arrow" aria-hidden="true"></i></span></a></li><li><a href="https://www.youtube.com/watch?v=Vzp62MjRKjw" target="_blank" rel="noopener"><span class="label">Ep. 8</span><b>Exploring Ubud</b><span class="label">Bali <i class="arrow" aria-hidden="true"></i></span></a></li>
+          
+        </ol>
+        <p>Filmed on the road with my girlfriend Fern. Every episode is shot, edited and graded by the two of us.</p><a class="go" href="everygraycloud.html">About the channel <i class="arrow" aria-hidden="true"></i></a>
+      </div>
+    <div class="soc"><div class="soc-head"><div><span class="label">Everygraycloud social content</span><h4>From the feed</h4></div><a class="go" href="https://www.instagram.com/everygraycloud/" target="_blank" rel="noopener">@everygraycloud on Instagram <i class="arrow" aria-hidden="true"></i></a></div><figure class="soc-phones"><a href="everygraycloud.html#c3" aria-label="Read more about Everygraycloud on Instagram"><img src="media/egc-phones.jpg" width="2400" height="1350" alt="Three iPhones showing the @everygraycloud Instagram: the profile, the US west coast van-trip grid and the Canada and Big White grid" loading="lazy"></a></figure><a class="go" href="everygraycloud.html#c3">Read more <i class="arrow" aria-hidden="true"></i></a></div>
+    </div>
+    <div class="wgroup" id="w-graphic">
+      <div class="wg-head"><h3>Design for snowsports brands</h3><p>Websites, brochures and posters that carry one look across every channel.</p></div>
+      <div class="proj adw">
+        <div class="car" style="aspect-ratio:1440/824"><div class="car-track" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Project images"><figure class="car-s"><video src="media/jibworx.mp4" poster="media/jibworx.jpg" muted loop playsinline preload="metadata" aria-label="Scrolling the Jibworx website"></video></figure><figure class="car-s"><img src="media/jx-vehicle.jpg" alt="Event Vehicle page" loading="lazy"></figure><figure class="car-s"><img src="media/jx-stage.jpg" alt="Main Stage page" loading="lazy"></figure><figure class="car-s c"><img src="media/jx-brochure.jpg" alt="22/23 event brochure" loading="lazy"></figure><figure class="car-s c"><img src="media/jx-brochure-spreads.jpg" alt="Every spread of the 22/23 event brochure" loading="lazy"></figure><figure class="car-s c"><img src="media/afterjam-guide.jpg" alt="AfterJam camp guide spreads" loading="lazy"></figure><figure class="car-s c"><img src="media/aj-guide-monday.jpg" alt="Camp guide, daily schedule spread" loading="lazy"></figure><figure class="car-s c"><img src="media/aj-guide-wax.jpg" alt="Camp guide, waxing session spread" loading="lazy"></figure><figure class="car-s c"><img src="media/aj-guide-falls.jpg" alt="Camp guide, waterfalls spread" loading="lazy"></figure></div><button class="car-btn prev" type="button" aria-label="Previous image" disabled><i class="arrow" aria-hidden="true"></i></button><button class="car-btn next" type="button" aria-label="Next image"><i class="arrow" aria-hidden="true"></i></button><span class="car-count label" aria-live="polite">1 / 9</span></div>
+        <a class="proj-link" href="jibworx.html"><span class="meta"><h4>Jibworx brochure and website</h4><span class="label">Freelance</span></span><p>Website, 22/23 event brochure and the AfterJam Freestyle Camp guide for a snowsports events company.</p><span class="go">Read more <i class="arrow" aria-hidden="true"></i></span></a>
+      </div>
+      <div class="proj pst">
+        <div class="car" style="aspect-ratio:1/1"><div class="car-track" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Project images"><figure class="car-s"><img src="media/jx-p-layout.jpg" alt="A season of Jibworx rail jam and park jam posters" loading="lazy"></figure><figure class="car-s"><img src="media/jx-p-beef-roast.jpg" alt="Beef Roast rail jam poster, Les 2 Alpes" loading="lazy"></figure><figure class="car-s"><img src="media/jx-p-cardiff.jpg" alt="Cardiff Snow rail jam poster, Tignes" loading="lazy"></figure><figure class="car-s"><img src="media/jx-p-get-tilted.jpg" alt="Get Tilted park jam poster" loading="lazy"></figure><figure class="car-s"><img src="media/jx-p-tignes.jpg" alt="Rail jam poster, Tignes" loading="lazy"></figure><figure class="car-s"><img src="media/jx-p-santa.jpg" alt="Santa Valley Rally poster" loading="lazy"></figure></div><button class="car-btn prev" type="button" aria-label="Previous image" disabled><i class="arrow" aria-hidden="true"></i></button><button class="car-btn next" type="button" aria-label="Next image"><i class="arrow" aria-hidden="true"></i></button><span class="car-count label" aria-live="polite">1 / 6</span></div>
+        <a class="proj-link" href="jibworx.html#posters"><span class="meta"><h4>Jibworx event posters</h4><span class="label">Freelance</span></span><p>A poster system for rail jams and park jams, from the feed to the bus shelter.</p><span class="go">Read more <i class="arrow" aria-hidden="true"></i></span></a>
+      </div>
+    </div>
+    <div class="wgroup flip" id="w-events">
+      <div class="wg-head"><h3>Event illustrations</h3><p>Maps, posters and graphics that sell the day before anyone arrives.</p></div>
+      <div class="proj mid">
+        <div class="car" style="aspect-ratio:4/5"><div class="car-track" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Project images"><figure class="car-s"><img src="media/dope-busstop-26.jpg" alt="The Val Thorens poster in a bus shelter" loading="lazy"></figure><figure class="car-s"><img src="media/dope-vt26-poster.jpg" alt="Dope Snow Val Thorens 2026 poster and park map" loading="lazy"></figure><figure class="car-s c"><img src="media/dope-rise25-map.jpg" alt="Rise park map, Les 2 Alpes, December 2025" loading="lazy"></figure><figure class="car-s"><img src="media/dope-pole.jpg" alt="Poster on a terrace pole" loading="lazy"></figure><figure class="car-s"><img src="media/dope-vt26-stories.jpg" alt="Instagram story set, Val Thorens 2026" loading="lazy"></figure><figure class="car-s c"><img src="media/dope-phone-26.jpg" alt="The park map as an Instagram story" loading="lazy"></figure></div><button class="car-btn prev" type="button" aria-label="Previous image" disabled><i class="arrow" aria-hidden="true"></i></button><button class="car-btn next" type="button" aria-label="Next image"><i class="arrow" aria-hidden="true"></i></button><span class="car-count label" aria-live="polite">1 / 6</span></div>
+        <a class="proj-link" href="dope-snow.html"><span class="meta"><h4>Dope Snow</h4><span class="label">Freelance</span></span><p>Illustrated park maps and posters for rail jams in the Alps.</p><span class="go">Read more <i class="arrow" aria-hidden="true"></i></span></a>
+      </div>
+    </div>
+    <div class="wgroup flip" id="w-photo">
+      <div class="wg-head"><h3>Photography</h3><p>On the hill and on the road.</p><a class="go" href="gallery.html">Open the gallery <i class="arrow" aria-hidden="true"></i></a></div>
+      <div class="proj t1">
+        <div class="car" style="aspect-ratio:3/2"><div class="car-track" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Photographs"><figure class="car-s"><img src="media/ski-vista.jpg" alt="Ski tourers dwarfed by an Alpine valley and peaks" loading="lazy"></figure><figure class="car-s c"><img src="media/ski-carve-blue.jpg" alt="A skier carving under a blue sky past snow-loaded trees" loading="lazy"></figure><figure class="car-s"><img src="media/ski-ridge.jpg" alt="A group on a snow ridge as one skier carves below" loading="lazy"></figure><figure class="car-s c"><img src="media/ski-carve-gold.jpg" alt="A skier turning into low winter sun" loading="lazy"></figure><figure class="car-s"><img src="media/ski-skinning.jpg" alt="Two ski tourers skinning uphill" loading="lazy"></figure><figure class="car-s"><img src="media/ski-sunset.jpg" alt="Last light on the pistes and the ranges beyond" loading="lazy"></figure><figure class="car-s"><img src="media/ski-transition.jpg" alt="A touring group changing over beneath a glacier" loading="lazy"></figure><figure class="car-s"><img src="media/ski-lone.jpg" alt="A lone ski tourer below limestone cliffs" loading="lazy"></figure><figure class="car-s c"><img src="media/ski-park-rail.jpg" alt="A skier on a rail in the terrain park above Big White village" loading="lazy"></figure></div><button class="car-btn prev" type="button" aria-label="Previous image" disabled><i class="arrow" aria-hidden="true"></i></button><button class="car-btn next" type="button" aria-label="Next image"><i class="arrow" aria-hidden="true"></i></button><span class="car-count label" aria-live="polite">1 / 9</span></div>
+        <a class="proj-link" href="ski-club.html#touring"><span class="meta"><h4>Ski photography</h4><span class="label">Photography</span></span><p>On-snow action, ski touring and the moments between runs.</p><span class="go">Read more <i class="arrow" aria-hidden="true"></i></span></a>
+      </div>
+      <div class="proj t3">
+        <div class="car" style="aspect-ratio:3/2"><div class="car-track" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Photographs"><figure class="car-s"><img src="media/tr-pink-aerial.jpg" alt="A pink sand beach from the air" loading="lazy"></figure><figure class="car-s"><img src="media/tr-pool-silhouettes.jpg" alt="Silhouettes on the reef at dusk, reflected in a rock pool" loading="lazy"></figure><figure class="car-s"><img src="media/tr-deer.jpg" alt="A deer wading at the edge of a pink beach" loading="lazy"></figure><figure class="car-s c"><img src="media/tr-monkey.jpg" alt="A macaque on a clifftop wall holding a stolen pair of glasses" loading="lazy"></figure><figure class="car-s"><img src="media/tr-whaleshark.jpg" alt="A whale shark just below the surface" loading="lazy"></figure><figure class="car-s"><img src="media/tr-volcano-sunset.jpg" alt="A lone figure watching the sun set behind a distant volcano" loading="lazy"></figure><figure class="car-s"><img src="media/tr-boats.jpg" alt="Boats anchored between dry island hills" loading="lazy"></figure><figure class="car-s"><img src="media/tr-reef-sunset.jpg" alt="A figure on the reef at sunset as surfers head out" loading="lazy"></figure></div><button class="car-btn prev" type="button" aria-label="Previous image" disabled><i class="arrow" aria-hidden="true"></i></button><button class="car-btn next" type="button" aria-label="Next image"><i class="arrow" aria-hidden="true"></i></button><span class="car-count label" aria-live="polite">1 / 8</span></div>
+        <a class="proj-link" href="travel-photography.html"><span class="meta"><h4>South East Asia photography</h4><span class="label">Photography</span></span><p>Islands, reefs and wildlife from the road, from above and below the water.</p><span class="go">Read more <i class="arrow" aria-hidden="true"></i></span></a>
+      </div>
+    </div>
+    <div class="wgroup flip" id="w-print">
+      <div class="wg-head"><h3>Graphic prints</h3><p>Photographs from the road, turned into prints people keep.</p></div>
+      <div class="proj mid">
+        <div class="car" style="aspect-ratio:4/5"><div class="car-track" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Project images"><figure class="car-s"><img src="media/mock-roady.jpg" alt="Ronny&#x27;s Roady" loading="lazy"></figure><figure class="car-s"><img src="media/mock-bw-carve.jpg" alt="Big White, carving" loading="lazy"></figure><figure class="car-s"><img src="media/mock-bw-dusk.jpg" alt="Big White, last light" loading="lazy"></figure><figure class="car-s"><img src="media/mock-bw-couple.jpg" alt="Big White, above the clouds" loading="lazy"></figure><figure class="car-s"><img src="media/mock-bw-village.jpg" alt="Big White, above the village" loading="lazy"></figure></div><button class="car-btn prev" type="button" aria-label="Previous image" disabled><i class="arrow" aria-hidden="true"></i></button><button class="car-btn next" type="button" aria-label="Next image"><i class="arrow" aria-hidden="true"></i></button><span class="car-count label" aria-live="polite">1 / 5</span></div>
+        <a class="proj-link" href="prints.html"><span class="meta"><h4>Prints from the road</h4><span class="label">Personal</span></span><p>Our own photos turned into travel posters: Big White and Ronny's Roady.</p><span class="go">Read more <i class="arrow" aria-hidden="true"></i></span></a>
+      </div>
+    </div>
+    <div class="wgroup" id="w-product">
+      <div class="wg-head"><h3>Product &amp; UX</h3><p>Products and the apps that go with them, from research to rendered prototype.</p></div>
+      <div class="proj adw">
+        <div class="car" style="aspect-ratio:4/3"><div class="car-track" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Project images"><figure class="car-s"><img src="media/toob-hero-topo.jpg" alt="Toob balance board and tube on the topographic brand pattern" loading="lazy"></figure><figure class="car-s"><img src="media/toob-in-use.jpg" alt="Testing the prototypes in the garden" loading="lazy"></figure><figure class="car-s c"><img src="media/toob-ux-home.jpg" alt="Toob app, onboarding and home screens" loading="lazy"></figure><figure class="car-s c"><img src="media/toob-poster-exploded.jpg" alt="Toob Pro exploded view: internal storage and FSR pressure sensor" loading="lazy"></figure><figure class="car-s"><img src="media/toob-app-grid.jpg" alt="Toob app screens" loading="lazy"></figure></div><button class="car-btn prev" type="button" aria-label="Previous image" disabled><i class="arrow" aria-hidden="true"></i></button><button class="car-btn next" type="button" aria-label="Next image"><i class="arrow" aria-hidden="true"></i></button><span class="car-count label" aria-live="polite">1 / 5</span></div>
+        <a class="proj-link" href="toob.html"><span class="meta"><h4>Toob</h4><span class="label">University</span></span><p>A home training board and coaching app for freestyle snowboarders. Final-year project, BA Industrial Design.</p><span class="go">Read more <i class="arrow" aria-hidden="true"></i></span></a>
+      </div>
+    </div>
+  </div>
+  <a class="go more" href="archive.html">See all projects <i class="arrow" aria-hidden="true"></i></a>
+</section>
+
+<section id="about" class="wrap">
+  <div class="sec-head"><span class="label">About</span><span class="label">London, UK</span></div>
+  <div class="about" style="padding-top:clamp(40px,6vw,80px)">
+    <figure class="ph portrait"><img src="media/me-riding.jpg" alt="Arthur snowboarding through fresh powder" loading="lazy"></figure>
+    <p class="bio">Day to day I work across operations, sales and marketing at the Ski Club of Great Britain, close enough to the trips and the members booking them to know what sells them. Before that I chaired Loughborough Snowsports, spent a winter launching events at Big White in Canada, and travelled Indonesia and North America making Everygraycloud. I trained in industrial design at Loughborough, and through Grays Creative I take on freelance campaigns, content and design for brands that spend their weekends outside.</p>
+    <div class="lists">
+      <div><span class="label">Experience</span><ul class="exp"><li><b>Ski Club of Great Britain</b><span>Operations &amp; Sales Executive</span><span class="label yrs">2025 — Present</span></li><li><b>Grays Creative</b><span>Freelance Creative</span><span class="label yrs">2022 — Present</span></li><li><b>Everygraycloud</b><span>Brand &amp; Content Creator</span><span class="label yrs">2023 — Present</span></li><li><b>Jibworx</b><span>Design &amp; Event Activation Intern</span><span class="label yrs">2022 — 2024</span></li><li><b>Loughborough Snowsports</b><span>Club Chairman</span><span class="label yrs">2023 — 2024</span><span>Marketing &amp; Activation Secretary</span><span class="label yrs">2021 — 2023</span></li><li><b>Loughborough University</b><span>BA Industrial Design</span><span class="label yrs">2020 — 2024</span></li></ul></div>
+      <div><span class="label">Clients</span><ul><li>Ski Club of GB</li><li>Jibworx</li><li>Dope Snow</li><li>AfterJam</li><li>Ajam Festival</li><li>Janet Gray Bump and Baby</li></ul></div>
+      <div><span class="label">Elsewhere</span><ul><li><a href="https://www.linkedin.com/in/arthurwgray/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.youtube.com/watch?v=lwVqs4AM0jI" target="_blank" rel="noopener">YouTube</a></li><li>Instagram</li></ul></div>
+      <div class="tools"><span class="label">Software</span><div class="tools-g"><div><span class="label">Design</span><ul><li>Photoshop</li><li>Illustrator</li><li>InDesign</li><li>Lightroom</li><li>Canva</li></ul></div><div><span class="label">Video</span><ul><li>Premiere Pro</li><li>After Effects</li></ul></div><div><span class="label">Product & 3D</span><ul><li>SolidWorks</li><li>KeyShot</li><li>Sketchbook</li></ul></div><div><span class="label">Marketing & CRM</span><ul><li>Meta Business Suite</li><li>Dotdigital</li><li>Salesforce</li><li>Asana</li></ul></div><div><span class="label">Web</span><ul><li>WordPress</li><li>Squarespace</li></ul></div><div><span class="label">Business</span><ul><li>Excel</li><li>Microsoft 365</li><li>Google Workspace</li></ul></div><div><span class="label">AI</span><ul><li>Claude</li><li>Claude Code</li><li>Copilot</li><li>ChatGPT</li></ul></div></div>
+      <div class="tools outside"><span class="label">Outside of work</span><p>Snowboarding and freestyle, PADI Open Water diving, RYA dinghy sailing, photography, and music: saxophone, French horn and jazz piano.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact" class="wrap topo">
+  <div class="contact">
+    <div style="display:grid;gap:18px">
+      <span class="label">Contact</span>
+      <div class="big"><a href="mailto:arthur.gray01@gmail.com">Let's make something.</a></div>
+      <p class="contact-note">For projects, collaborations and partnerships in travel, outdoor and snowsports.</p>
+      <span class="addr"><a href="mailto:arthur.gray01@gmail.com">arthur.gray01@gmail.com</a> · <a href="https://www.linkedin.com/in/arthurwgray/" target="_blank" rel="noopener">LinkedIn</a></span>
+    </div>
+    <div class="foot">
+      <i class="gc" aria-hidden="true"></i>
+      <span class="label">© 2026 Grays Creative</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Day / night switch: remembers the viewer's choice, otherwise follows the device.
+(function(){
+  var r=document.documentElement,k='gc-theme',b=document.querySelector('.mode');if(!b)return;
+  var mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
+  function cur(){return r.getAttribute('data-theme')||'light'}
+  function saved(){try{var t=localStorage.getItem(k);return t==='dark'||t==='light'?t:null}catch(e){return null}}
+  function paint(){var d=cur()==='dark';b.querySelector('.d').classList.toggle('on',!d);b.querySelector('.n').classList.toggle('on',d);b.setAttribute('aria-label',d?'Switch to day mode':'Switch to night mode')}
+  b.addEventListener('click',function(){var t=cur()==='dark'?'light':'dark';r.setAttribute('data-theme',t);try{localStorage.setItem(k,t)}catch(e){}paint()});
+  // no saved choice: follow daylight, re-checking every minute so the page turns over at sunrise and sunset
+  setInterval(function(){if(!saved()&&window.gcSun){var t=gcSun();if(t!==cur()){r.setAttribute('data-theme',t);paint()}}},60000);
+  paint();
+})();
+</script>
+<script>
+// Menu: three-bar button opens the panel; Services expands its list. Esc, outside click or a link closes it.
+(function(){
+  var btn=document.querySelector('.burger'),menu=document.getElementById('menu');if(!btn||!menu)return;
+  var sv=menu.querySelector('.m-top[aria-controls="m-svc"]'),sub=document.getElementById('m-svc');
+  function set(open){menu.hidden=!open;btn.setAttribute('aria-expanded',String(open));btn.setAttribute('aria-label',open?'Close menu':'Open menu');if(open)menu.querySelector('.m-top').focus()}
+  btn.addEventListener('click',function(e){e.stopPropagation();set(menu.hidden)});
+  sv.addEventListener('click',function(){var o=sub.hidden;sub.hidden=!o;sv.setAttribute('aria-expanded',String(o))});
+  menu.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+  document.addEventListener('click',function(e){if(!menu.hidden&&!menu.contains(e.target)&&e.target!==btn)set(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden){set(false);btn.focus()}});
+})();
+</script>
+<script>
+// Project carousels: arrows, keyboard and swipe; counter follows the scroll position.
+(function(){
+  [].forEach.call(document.querySelectorAll('.car'),function(c){
+    var t=c.querySelector('.car-track'),n=t.children.length,prev=c.querySelector('.prev'),next=c.querySelector('.next'),cnt=c.querySelector('.car-count');
+    if(n<2)return;
+    var smooth=!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+    function idx(){return Math.round(t.scrollLeft/t.clientWidth)}
+    function go(i){i=Math.max(0,Math.min(n-1,i));t.scrollTo({left:i*t.clientWidth,behavior:smooth?'smooth':'auto'})}
+    function upd(){var i=idx();cnt.textContent=(i+1)+' / '+n;prev.disabled=i===0;next.disabled=i===n-1;
+      [].forEach.call(t.querySelectorAll('img'),function(im,k){if(Math.abs(k-i)<=1)im.loading='eager'});
+      [].forEach.call(t.children,function(sl,k){var v=sl.querySelector('video[controls]');if(v&&k!==i&&!v.paused)v.pause()})}
+    prev.addEventListener('click',function(){go(idx()-1)});
+    next.addEventListener('click',function(){go(idx()+1)});
+    t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(idx()+1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(idx()-1)}});
+    t.addEventListener('scroll',function(){requestAnimationFrame(upd)},{passive:true});
+    upd();
+  });
+})();
+</script>
+<script>
+// Screen recordings play only while on screen, and not at all for reduced motion.
+(function(){
+  var vids=[].slice.call(document.querySelectorAll('.plate video, .slide video, .car video[loop]'));
+  var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(still||!('IntersectionObserver' in window)){return}
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){if(e.target._held)return;var p=e.target.play();if(p&&p.catch)p.catch(function(){})}
+      else e.target.pause();
+    });
+  },{threshold:.25});
+  vids.forEach(function(v){io.observe(v)});
+})();
+
+// Sideways rails: arrow buttons, a slide counter and a hairline progress bar.
+(function(){
+  [].forEach.call(document.querySelectorAll('section'),function(sec){
+    var rail=sec.querySelector('.rail'); if(!rail) return;
+    var slides=[].slice.call(rail.querySelectorAll('.slide'));
+    var prev=sec.querySelector('.rail-btn.prev'), next=sec.querySelector('.rail-btn.next');
+    var count=sec.querySelector('.rail-count'), bar=sec.querySelector('.rail-track span');
+    var pad=function(n){return (n<10?'0':'')+n};
+    function current(){
+      var left=rail.getBoundingClientRect().left+parseFloat(getComputedStyle(rail).scrollPaddingLeft||0);
+      var best=0,d=1e9;
+      slides.forEach(function(s,i){var x=Math.abs(s.getBoundingClientRect().left-left);if(x<d){d=x;best=i}});
+      return best;
+    }
+    function update(){
+      var max=rail.scrollWidth-rail.clientWidth;
+      var atEnd=rail.scrollLeft>=max-2;
+      var i=atEnd?slides.length-1:current();
+      if(count) count.textContent=pad(i+1)+' / '+pad(slides.length);
+      if(prev) prev.disabled=rail.scrollLeft<=2;
+      if(next) next.disabled=atEnd;
+      if(bar) bar.style.setProperty('--p',(max>0?Math.max(8,(rail.scrollLeft+rail.clientWidth)/rail.scrollWidth*100):100)+'%');
+    }
+    function go(dir){
+      var i=current()+dir; i=Math.max(0,Math.min(slides.length-1,i));
+      var smooth=!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+      var off=slides[i].offsetLeft-parseFloat(getComputedStyle(rail).scrollPaddingLeft||0);
+      rail.scrollTo({left:off,behavior:smooth?'smooth':'auto'});
+    }
+    if(prev) prev.addEventListener('click',function(){go(-1)});
+    if(next) next.addEventListener('click',function(){go(1)});
+    rail.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'){e.preventDefault();go(1)}
+      else if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}
+    });
+    rail.addEventListener('scroll',function(){window.requestAnimationFrame(update)},{passive:true});
+    window.addEventListener('resize',update);
+    [].forEach.call(rail.querySelectorAll('img'),function(img){img.addEventListener('load',update)});
+    update();
+  });
+})();
+</script>
+<script src="site.js"></script>
+<script>(function(){var v=[].slice.call(document.querySelectorAll('.ads video'));v.forEach(function(a){a.addEventListener('play',function(){v.forEach(function(b){if(b!==a&&!b.paused)b.pause()})})});if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting&&!e.target.paused)e.target.pause()})},{threshold:0.2});v.forEach(function(a){io.observe(a)})}})();</script>
+<script>(function(){var r=document.querySelector('.soc-row');if(!r)return;var w=r.parentNode,pv=w.querySelector('.soc-btn.prev'),nx=w.querySelector('.soc-btn.next'),n=w.querySelector('.soc-n'),bar=w.querySelector('.soc-bar i'),cs=r.children,N=cs.length;
+function step(){return cs.length>1?cs[1].offsetLeft-cs[0].offsetLeft:r.clientWidth}
+function upd(){var st=step(),vis=Math.max(1,Math.round((r.clientWidth+20)/st)),a=Math.round(r.scrollLeft/st),max=r.scrollWidth-r.clientWidth;a=Math.min(a,N-vis);n.textContent=(vis>1?(a+1)+' \u2014 '+(a+vis):(a+1))+' / '+N;pv.disabled=r.scrollLeft<4;nx.disabled=r.scrollLeft>max-4;bar.style.setProperty('--w',(vis/N*100)+'%');bar.style.setProperty('--x',(a/N*100)+'%')}
+pv.addEventListener('click',function(){r.scrollBy({left:-step(),behavior:'smooth'})});nx.addEventListener('click',function(){r.scrollBy({left:step(),behavior:'smooth'})});
+r.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();nx.click()}else if(e.key==='ArrowLeft'){e.preventDefault();pv.click()}});
+r.addEventListener('scroll',function(){requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd()})();</script>
+<script>(function(){var c=document.querySelector('.ads-car');if(!c)return;var t=c.querySelector('.car-track'),b=c.querySelector('.car-snd'),l=b.querySelector('span'),on=false;
+function at(){var s=t.children[Math.round(t.scrollLeft/t.clientWidth)];return s&&s.querySelector('video:not(.mail-v)')}
+function sync(){var v=at();[].forEach.call(t.querySelectorAll('video'),function(x){x.muted=!(on&&x===v)});b.classList.toggle('off',!v);if(on&&v&&v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){})}}
+b.addEventListener('click',function(){on=!on;b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Turn sound off':'Turn sound on');l.textContent=on?'Sound on':'Sound off';var v=at();if(on&&v){v.currentTime=0}sync()});
+t.addEventListener('scroll',function(){requestAnimationFrame(sync)},{passive:true});sync()})();</script>
+<script>(function(){[].forEach.call(document.querySelectorAll('.ig-media video'),function(v){var b=v.parentNode.querySelector('.ig-prog i');v.addEventListener('timeupdate',function(){if(v.duration)b.style.setProperty('--p',(v.currentTime/v.duration).toFixed(4))})})})();</script>
+<script>(function(){[].forEach.call(document.querySelectorAll('.yt-player video'),function(v){var b=v.parentNode.querySelector('.yt-bar i');var tm=v.parentNode.querySelector('.yt-time');function f(t){t=Math.floor(t||0);return Math.floor(t/60)+':'+('0'+t%60).slice(-2)}v.addEventListener('timeupdate',function(){if(v.duration){b.style.setProperty('--p',(v.currentTime/v.duration).toFixed(4));tm.textContent=f(v.currentTime)+' / '+f(v.duration)}})})})();</script>
+
+<script>
+// Email laptops: pause/play and click-to-zoom.
+(function(){[].forEach.call(document.querySelectorAll('.mail-s .mail-view'),function(m){var v=m.querySelector('video'),b=m.querySelector('.mail-pp'),z=m.querySelector('.mail-zoom em');
+function set(h){v._held=h;b.setAttribute('aria-pressed',String(h));b.setAttribute('aria-label',h?'Play the email':'Pause the email');b.querySelector('span').textContent=h?'Play':'Pause';if(h){v.pause()}else{var p=v.play();if(p&&p.catch)p.catch(function(){})}}
+b.addEventListener('click',function(e){e.stopPropagation();set(!v._held)});
+function org(e){var r=v.getBoundingClientRect();v.style.setProperty('--zx',Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))+'%');v.style.setProperty('--zy',Math.max(0,Math.min(100,(e.clientY-r.top)/r.height*100))+'%')}
+m.addEventListener('mousemove',function(e){if(m.classList.contains('zoom'))org(e)});
+m.addEventListener('click',function(e){var on=!m.classList.contains('zoom');org(e);m.classList.toggle('zoom',on);z.textContent=on?'Click to zoom out':'Click to zoom';if(on){m._was=v._held;set(true)}else if(!m._was){set(false)}})})})();
+</script>
+</body></html>
